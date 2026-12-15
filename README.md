@@ -54,6 +54,7 @@ Acessíveis pelo menu superior **Filtros** ou com **duplo clique / clique direit
 * **Roteadores de Efeitos:** Arraste um efeito/plugin de um canal e solte sobre outro canal para roteá-lo instantaneamente.
 * **Plugins Nativos & VST:** Suporte a pastas `.vst` / `.vst3` e efeitos integrados (*Redutor de Ruído IA, Compressor Dinâmico, Equalizador Paramétrico 8-Band, Reverb Studio Plate, Chorus Estéreo, Pitch Shifter, Ganho & Limiter, Synth Pad e Piano Rhodes VST*).
 * **Redimensionamento Inteligente:** Ajuste altura (`Scroll`), largura (`Shift + Scroll`) ou ambos (`ALT + Scroll`) diretamente sobre o mixer.
+* **Dispositivos de áudio/Midi/Drivers:** Escaneamento, pesquisa, listagem, acesso, controles, sincronização, filtro em tempo real, drivers comuns por plataforma (ex.: PipeWire/Pulse/ALSA/JACK no Linux), com fallback.
 
 ### 📡 Protocolos de Transmissão e Chat Flutuante
 * **Protocolos Suportados:** `RTMP / RTMPS`, `SRT` (baixa latência < 1s), `WebRTC` (ultrabaixa latência < 0,5s) e `HLS`.
