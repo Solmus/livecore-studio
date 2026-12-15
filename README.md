@@ -64,6 +64,7 @@ Acessíveis pelo menu superior **Filtros** ou com **duplo clique / clique direit
 * **Temas:** Alternância instantânea entre **Tema Escuro** e **Tema Claro** (`ALT + Ç`).
 * **Escala da Interface e Textos:** Ajuste fino de `100%` a `200%` (`ALT + J`).
 * **Modos de Exibição:** *Ícones + Textos*, *Apenas Ícones* (`ALT + I`) ou *Textos Apenas*, além de ícones vazados ou preenchidos (`ALT + U`).
+* **Painéis Flutuantes:** Ao clicar no ícone dedicado, o painel se desprende a flutuar. Retorne aproximando de forma magnética. Retorne pelo botão, ou resetar padrão em menu.
 
 ---
 
