@@ -1,6 +1,6 @@
 <div align="center">
   <img src="logo.svg" alt="Livecore Studio Logo" width="96" height="96" />
-  <h1>Livecore Studio v1.0.0</h1>
+  <h1>Livecore Studio</h1>
   <p><strong>Estúdio Minimalista, Moderno e Edge-to-Edge de Transmissão e Produção ao Vivo</strong></p>
   <p>
     Compatível com <strong>Linux (Wayland & X11: .deb, .AppImage, .sh)</strong>, <strong>Android (12 a 17: .apk)</strong> e <strong>Navegadores Modernos</strong> (Preview Standalone).
