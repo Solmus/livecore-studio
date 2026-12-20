@@ -1,0 +1,7 @@
+[recv-b tentativa 1 size=0 13:05:18.662]
+[recv-b tentativa 2 size=0 13:05:18.396]
+[recv-b tentativa 3 size=0 13:05:18.731]
+[recv-b tentativa 4 size=0 13:05:19.693]
+[recv-b tentativa 5 size=0 13:05:19.407]
+[recv-a saiu 13:05:22.270]
+[recv-b tentativa 6 size=943941 13:05:31.411]

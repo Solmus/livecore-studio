@@ -1,0 +1,31 @@
+  t(s)  total(MB)  detalhamento por processo
+   0.0         12   livecore-studio=12MB
+   0.5        457   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=216MB
+   1.0        457   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=216MB
+   1.5        458   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=216MB
+   2.1        458   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=216MB
+   2.6        458   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=216MB
+   3.2        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=217MB
+   3.7        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=217MB
+   4.2        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   4.8        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   5.3        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   5.8        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   6.4        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   6.9        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   7.4        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   8.0        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   8.5        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   9.1        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+   9.6        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+  10.1        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+  10.7        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+  11.2        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+  11.7        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+
+=== Resumo (livecore-studio) ===
+amostras=23 intervalo=0.5s  pico_total=459MB  media_total=439MB  saida_app=143
+pico_app=189MB  pico_WebKitWebProcess=0MB  pico_ffmpeg=0MB
+processos Chromium/Electron na árvore do app: 0
+RESULTADO: OK (abaixo de 2 GB e sem Chromium/Electron)
+CSV: /tmp/livecore-verify/rss-rest/rss.csv  log: /tmp/livecore-verify/rss-rest/app.log

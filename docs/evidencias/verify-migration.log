@@ -1,0 +1,89 @@
+================ 0. Binário ================
+  [OK]    cargo build --release
+  [OK]    build sem warnings
+  binário: /home/unity/Downloads/LIVECORE STUDIO/livecore_studio_V1.2/src-tauri/target/release/livecore-studio (10059432 bytes)
+================ 1. RSS em repouso (janela aberta) ================
+  [OK]    RSS em repouso: amostras=23 intervalo=0.5s  pico_total=459MB  media_total=439MB  saida_app=143
+  [OK]    sem Chromium/Electron na árvore (processos Chromium/Electron na árvore do app: 0)
+       0.0         12   livecore-studio=12MB
+      11.7        459   livecore-studio=189MB WebKitNetworkPr=51MB WebKitWebProces=218MB
+================ 2. Gravação 1920x1080@60 + RSS ================
+  [OK]    RSS durante gravação 1080p60: amostras=20 intervalo=0.5s  pico_total=686MB  media_total=597MB  saida_app=0
+       0.0         13   livecore-studio=13MB
+       1.5        678   livecore-studio=233MB WebKitNetworkPr=51MB WebKitWebProces=223MB ffmpeg=169MB
+      10.4        490   livecore-studio=214MB WebKitNetworkPr=51MB WebKitWebProces=224MB
+  [OK]    piloto E2E de gravação concluiu
+  [OK]    MP4 gerado: Livecore_2026-12-19_13-04-48.mp4 (416947 bytes)
+    frames=480 durationMs=8056 lateTicks=0 writeAvgMs=2.72 writeMaxMs=32.13 ok=true
+  [OK]    sessão de gravação ok=true
+  [OK]    frames >= 470 em ~8 s (≈60 fps: 480)
+  [OK]    lateTicks=0 (relógio 60 Hz sem atraso)
+  [OK]    writeMaxMs=32.13ms (sem bloqueio do FFmpeg)
+  [OK]    MP4: vídeo H.264
+  [OK]    MP4: avg_frame_rate=60/1
+  [OK]    MP4: áudio AAC
+  [OK]    MP4: áudio 48 kHz
+  [OK]    MP4: áudio estéreo
+  [OK]    MP4: duração 8.040000s >= 7.8s
+  [OK]    MP4: decodificação completa sem erros
+    vídeo: nb_frames=480 duração=8.000000s | áudio: nb_frames=378 duração=8.040000s
+  [OK]    MP4 contém >= 470 quadros de vídeo (480)
+  [OK]    drift A/V de duração = 0.0400s (<= 0,12 s)
+    vídeo pts: pkts=480 min_gap=0.016666 max_gap=0.016667 gaps_fora_de_16.667ms=0
+  [OK]    log stats-record presente
+================ 3. Pausa/retomada da gravação ================
+    frames=360 ok=true
+  [OK]    gravação com pausa ok=true
+  [OK]    frames=360 coerente com 6 s de saída CFR (quadro congelado durante a pausa)
+  [OK]    estado paused=true registrado nos stats
+  [OK]    MP4(pausa): vídeo H.264
+  [OK]    MP4(pausa): avg_frame_rate=60/1
+  [OK]    MP4(pausa): áudio AAC
+  [OK]    MP4(pausa): áudio 48 kHz
+  [OK]    MP4(pausa): áudio estéreo
+  [OK]    MP4(pausa): duração 6.040000s >= 5.8s
+  [OK]    MP4(pausa): decodificação completa sem erros
+  [OK]    silêncio detectado no áudio durante a pausa (silence_start=1)
+================ 4. Transmissão RTMP local (6 s) ================
+  [OK]    piloto E2E de live concluiu
+    frames=359 ok=true reconnects=0
+  [OK]    live ok=true
+  [OK]    live sem quedas (reconnects=0)
+  [OK]    FLV recebido: 822078 bytes
+  [OK]    FLV: vídeo H.264
+  [OK]    FLV: avg_frame_rate=60/1
+  [OK]    FLV: áudio AAC
+  [OK]    FLV: áudio 48 kHz
+  [OK]    FLV: áudio estéreo
+  [OK]    FLV: duração 6.058000s >= 5.0s
+  [OK]    FLV: decodificação completa sem erros
+  [OK]    FLV 1280x720
+================ 5. Reconexão automática (receptor cai e volta) ================
+    [recv-b tentativa 1 size=0 13:05:18.662]
+    [recv-b tentativa 2 size=0 13:05:18.396]
+    [recv-b tentativa 3 size=0 13:05:18.731]
+    [recv-b tentativa 4 size=0 13:05:19.693]
+    [recv-b tentativa 5 size=0 13:05:19.407]
+    [recv-a saiu 13:05:22.270]
+    [recv-b tentativa 6 size=943941 13:05:31.411]
+  [OK]    log registra 'reconectado (tentativa 1)'
+  [OK]    stats registram reconnects=1
+  [OK]    receptor A recebeu 598983 bytes antes da queda
+  [OK]    receptor B recebeu 943941 bytes depois da reconexão
+  [OK]    FLV(reconectado): vídeo H.264
+  [OK]    FLV(reconectado): avg_frame_rate=60/1
+  [OK]    FLV(reconectado): áudio AAC
+  [OK]    FLV(reconectado): áudio 48 kHz
+  [OK]    FLV(reconectado): áudio estéreo
+  [OK]    FLV(reconectado): duração 7.317000s >= 3.0s
+  [OK]    FLV(reconectado): decodificação completa sem erros
+================ 6. Captura real de tela + gravação (5 s) ================
+  [OK]    helper de captura listou fontes (monitores/janelas)
+  [OK]    captura real adquirida (monitor:DP-2)
+    preview pull: meta=48 pulled=48
+  [OK]    quadros de captura entregues à UI (48)
+  [OK]    gravação com captura real ok=true
+  [OK]    frames=299 lateTicks=0 com captura real
+
+================ RESUMO ================
+PASS=60 FAIL=0  (artefatos em /tmp/livecore-verify)

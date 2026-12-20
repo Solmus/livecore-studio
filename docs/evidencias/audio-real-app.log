@@ -1,0 +1,20 @@
+[2026-12-19_12-17-36] [app] Livecore Studio V1.2.0 iniciado (Tauri/WebKitGTK + motor nativo)
+[2026-12-19_12-17-37] [ui] app_info v=1.2.0 ffmpeg=/usr/bin/ffmpeg synth=false previewFps=12
+[2026-12-19_12-17-38] [ui] piloto E2E ativo: {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/opencode/rss-realaudio","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_12-17-38] [e2e-start] {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/opencode/rss-realaudio","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_12-17-38] [e2e-record-begin] ms=5000
+[2026-12-19_12-17-38] [engine] FFmpeg iniciado (record, 1920x1080@60, 18350 kbps) → /tmp/opencode/rss-realaudio/Livecore_2026-12-19_12-17-38.mp4
+[2026-12-19_12-17-38] [compose] fonte de texto: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+[2026-12-19_12-17-38] [ffmpeg-record] [aist#1:0/pcm_s16le @ 0x56b63f4d6040] Guessed Channel Layout: stereo
+[2026-12-19_12-17-39] [stats-record] fps=60.5 frames=61 lateTicks=0 composeAvgMs=4.260000228881836 writeAvgMs=3.8 writeMaxMs=34.56 kbps=0 reconnects=0 paused=false
+[2026-12-19_12-17-40] [stats-record] fps=60.0 frames=122 lateTicks=0 composeAvgMs=4.309999942779541 writeAvgMs=3.45 writeMaxMs=34.56 kbps=0 reconnects=0 paused=false
+[2026-12-19_12-17-41] [stats-record] fps=60.0 frames=182 lateTicks=0 composeAvgMs=4.340000152587891 writeAvgMs=3.33 writeMaxMs=34.56 kbps=0 reconnects=0 paused=false
+[2026-12-19_12-17-42] [stats-record] fps=60.0 frames=243 lateTicks=0 composeAvgMs=4.369999885559082 writeAvgMs=3.23 writeMaxMs=34.56 kbps=0 reconnects=0 paused=false
+[2026-12-19_12-17-43] [engine] [record] sessão encerrada: ok=true frames=299 duração=5032ms tamanho=273613B erro=None
+[2026-12-19_12-17-43] [e2e-record-done] {"composeAvgMs":4.360000133514404,"durationMs":5032,"error":null,"frames":299,"kind":"record","lateTicks":0,"ok":true,"path":"/tmp/opencode/rss-realaudio/Livecore_2026-12-19_12-17-38.mp4","reconnects":0,"size":273613,"writeAvgMs":3.19,"writeMaxMs":34.56}
+[2026-12-19_12-17-43] [e2e-status] {"audio":{"desk":0,"master":0.00030111323576420546,"mic":0.0005327080725692213,"synthetic":false},"sessions":{},"slots":[]}
+[2026-12-19_12-17-43] [e2e-framestats] {"meta":0,"pulled":0,"delivered":0,"coalesced":0,"errors":0,"lastAt":0}
+[2026-12-19_12-17-43] [e2e-vu] {"raw":{"mic":0.00126558484043926,"desk":0,"master":0.0007153718615882099},"levels":{"ch-mic":0.06188083556837781,"ch-desk":0,"ch-master":0.01309129265504376},"synthetic":false}
+[2026-12-19_12-17-43] [e2e-end] ok
+[2026-12-19_12-17-45] [audio] parec encerrado (@DEFAULT_SOURCE@)
+[2026-12-19_12-17-45] [audio] parec encerrado (@DEFAULT_MONITOR@)

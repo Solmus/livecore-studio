@@ -1,0 +1,88 @@
+[2026-12-19_12-11-25] [app] Livecore Studio V1.2.0 iniciado (Tauri/WebKitGTK + motor nativo)
+[2026-12-19_12-11-26] [ui] app_info v=1.2.0 ffmpeg=/usr/bin/ffmpeg synth=true previewFps=12
+[2026-12-19_12-11-27] [ui] piloto E2E ativo: {"capture":true,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/livecore-verify/capture","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_12-11-27] [e2e-start] {"capture":true,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/livecore-verify/capture","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_12-11-27] [capture-helper] auxiliar iniciado (geração 1, script /home/unity/.cache/livecore-studio/capture-helper.py)
+[2026-12-19_12-11-27] [e2e-helper-sources] {"ok":true,"monitors":1,"windows":5}
+[2026-12-19_12-11-27] [e2e-acquire] {"captureType":"crop","format":"image/jpeg","fps":30,"generation":4,"handle":"/org/gnome/Mutter/ScreenCast/Stream/u18","height":720,"monitor":{"connector":"DP-2","height":1440,"width":2560,"x":0,"y":0},"ok":true,"sourceHeight":1440,"sourceId":"monitor:DP-2","sourceWidth":2560,"streamId":"monitor:DP-2","width":1280}
+[2026-12-19_12-11-27] [e2e-scene] {"audio":{"desk":0,"master":0,"mic":0,"synthetic":true},"ok":true,"synthetic":true}
+[2026-12-19_12-11-27] [e2e-record-begin] ms=5000
+[2026-12-19_12-11-27] [engine] FFmpeg iniciado (record, 1280x720@60, 18350 kbps) → /tmp/livecore-verify/capture/Livecore_2026-12-19_12-11-27.mp4
+[2026-12-19_12-11-27] [compose] fonte de texto: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+[2026-12-19_12-11-27] [ffmpeg-record] [aist#1:0/pcm_s16le @ 0x5c260f916040] Guessed Channel Layout: stereo
+[2026-12-19_12-11-28] [stats-record] fps=59.8 frames=61 lateTicks=0 composeAvgMs=14.9399995803833 writeAvgMs=2.1 writeMaxMs=21.66 kbps=2056 reconnects=0 paused=false
+[2026-12-19_12-11-29] [stats-record] fps=60.3 frames=122 lateTicks=0 composeAvgMs=14.880000114440918 writeAvgMs=1.99 writeMaxMs=21.66 kbps=2074 reconnects=0 paused=false
+[2026-12-19_12-11-30] [stats-record] fps=60.0 frames=183 lateTicks=0 composeAvgMs=14.270000457763672 writeAvgMs=1.68 writeMaxMs=21.66 kbps=2064 reconnects=0 paused=false
+[2026-12-19_12-11-31] [stats-record] fps=59.9 frames=244 lateTicks=0 composeAvgMs=14.130000114440918 writeAvgMs=1.6 writeMaxMs=21.66 kbps=0 reconnects=0 paused=false
+[2026-12-19_12-11-32] [engine] [record] sessão encerrada: ok=true frames=299 duração=5034ms tamanho=1230229B erro=None
+[2026-12-19_12-11-32] [e2e-record-done] {"composeAvgMs":14.289999961853027,"durationMs":5034,"error":null,"frames":299,"kind":"record","lateTicks":0,"ok":true,"path":"/tmp/livecore-verify/capture/Livecore_2026-12-19_12-11-27.mp4","reconnects":0,"size":1230229,"writeAvgMs":1.59,"writeMaxMs":21.66}
+[2026-12-19_12-11-32] [e2e-status] {"audio":{"desk":0,"master":0.07645615190267563,"mic":0.13526077568531036,"synthetic":true},"sessions":{},"slots":[{"consumed":104,"dropped":1,"generation":4,"hasFrame":true,"height":720,"key":"monitor:DP-2","received":105,"width":1280}]}
+[2026-12-19_12-11-32] [e2e-framestats] {"meta":36,"pulled":36,"delivered":36,"coalesced":0,"errors":0,"lastAt":6387}
+[2026-12-19_12-11-32] [e2e-vu] {"raw":{"mic":0.13272187113761902,"desk":0,"master":0.07502103596925735},"levels":{"ch-mic":0.6248497980539395,"ch-desk":0,"ch-master":0.5486161230943936},"synthetic":true}
+[2026-12-19_12-11-32] [e2e-end] ok
+[2026-12-19_12-14-20] [app] Livecore Studio V1.2.0 iniciado (Tauri/WebKitGTK + motor nativo)
+[2026-12-19_12-14-21] [ui] app_info v=1.2.0 ffmpeg=/usr/bin/ffmpeg synth=true previewFps=12
+[2026-12-19_12-14-22] [ui] piloto E2E ativo: {"capture":true,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/livecore-verify/capture","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_12-14-22] [e2e-start] {"capture":true,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/livecore-verify/capture","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_12-14-22] [capture-helper] auxiliar iniciado (geração 1, script /home/unity/.cache/livecore-studio/capture-helper.py)
+[2026-12-19_12-14-22] [e2e-helper-sources] {"ok":true,"monitors":1,"windows":2}
+[2026-12-19_12-14-22] [e2e-acquire] {"captureType":"crop","format":"image/jpeg","fps":30,"generation":4,"handle":"/org/gnome/Mutter/ScreenCast/Stream/u21","height":720,"monitor":{"connector":"DP-2","height":1440,"width":2560,"x":0,"y":0},"ok":true,"sourceHeight":1440,"sourceId":"monitor:DP-2","sourceWidth":2560,"streamId":"monitor:DP-2","width":1280}
+[2026-12-19_12-14-22] [e2e-scene] {"audio":{"desk":0,"master":0,"mic":0,"synthetic":true},"ok":true,"synthetic":true}
+[2026-12-19_12-14-22] [e2e-record-begin] ms=5000
+[2026-12-19_12-14-22] [engine] FFmpeg iniciado (record, 1280x720@60, 18350 kbps) → /tmp/livecore-verify/capture/Livecore_2026-12-19_12-14-22.mp4
+[2026-12-19_12-14-22] [compose] fonte de texto: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+[2026-12-19_12-14-22] [ffmpeg-record] [aist#1:0/pcm_s16le @ 0x6194221de040] Guessed Channel Layout: stereo
+[2026-12-19_12-14-23] [stats-record] fps=59.8 frames=61 lateTicks=0 composeAvgMs=13.890000343322754 writeAvgMs=2.2 writeMaxMs=22.76 kbps=2058 reconnects=0 paused=false
+[2026-12-19_12-14-24] [stats-record] fps=60.2 frames=122 lateTicks=0 composeAvgMs=14.279999732971191 writeAvgMs=1.98 writeMaxMs=22.76 kbps=2070 reconnects=0 paused=false
+[2026-12-19_12-14-25] [stats-record] fps=60.0 frames=182 lateTicks=0 composeAvgMs=14.220000267028809 writeAvgMs=1.89 writeMaxMs=22.76 kbps=2097 reconnects=0 paused=false
+[2026-12-19_12-14-26] [stats-record] fps=59.9 frames=242 lateTicks=0 composeAvgMs=14.40999984741211 writeAvgMs=1.88 writeMaxMs=22.76 kbps=2093 reconnects=0 paused=false
+[2026-12-19_12-14-27] [engine] [record] sessão encerrada: ok=true frames=299 duração=5034ms tamanho=1281141B erro=None
+[2026-12-19_12-14-27] [e2e-record-done] {"composeAvgMs":14.399999618530273,"durationMs":5034,"error":null,"frames":299,"kind":"record","lateTicks":0,"ok":true,"path":"/tmp/livecore-verify/capture/Livecore_2026-12-19_12-14-22.mp4","reconnects":0,"size":1281141,"writeAvgMs":1.87,"writeMaxMs":22.76}
+[2026-12-19_12-14-27] [e2e-status] {"audio":{"desk":0,"master":0.07645579427480698,"mic":0.13526013493537903,"synthetic":true},"sessions":{},"slots":[{"consumed":142,"dropped":1,"generation":4,"hasFrame":true,"height":720,"key":"monitor:DP-2","received":143,"width":1280}]}
+[2026-12-19_12-14-27] [e2e-framestats] {"meta":47,"pulled":47,"delivered":47,"coalesced":0,"errors":0,"lastAt":6208}
+[2026-12-19_12-14-27] [e2e-vu] {"raw":{"mic":0.1327223777770996,"desk":0,"master":0.07502132654190063},"levels":{"ch-mic":0.7812204666568251,"ch-desk":0,"ch-master":0.6859283971022312},"synthetic":true}
+[2026-12-19_12-14-27] [e2e-end] ok
+[2026-12-19_12-16-46] [app] Livecore Studio V1.2.0 iniciado (Tauri/WebKitGTK + motor nativo)
+[2026-12-19_12-16-47] [ui] app_info v=1.2.0 ffmpeg=/usr/bin/ffmpeg synth=true previewFps=12
+[2026-12-19_12-16-48] [ui] piloto E2E ativo: {"capture":true,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/livecore-verify/capture","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_12-16-48] [e2e-start] {"capture":true,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/livecore-verify/capture","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_12-16-48] [capture-helper] auxiliar iniciado (geração 1, script /home/unity/.cache/livecore-studio/capture-helper.py)
+[2026-12-19_12-16-48] [e2e-helper-sources] {"ok":true,"monitors":1,"windows":2}
+[2026-12-19_12-16-48] [e2e-acquire] {"captureType":"crop","format":"image/jpeg","fps":30,"generation":4,"handle":"/org/gnome/Mutter/ScreenCast/Stream/u24","height":720,"monitor":{"connector":"DP-2","height":1440,"width":2560,"x":0,"y":0},"ok":true,"sourceHeight":1440,"sourceId":"monitor:DP-2","sourceWidth":2560,"streamId":"monitor:DP-2","width":1280}
+[2026-12-19_12-16-48] [e2e-scene] {"audio":{"desk":0,"master":0,"mic":0,"synthetic":true},"ok":true,"synthetic":true}
+[2026-12-19_12-16-48] [e2e-record-begin] ms=5000
+[2026-12-19_12-16-48] [engine] FFmpeg iniciado (record, 1280x720@60, 18350 kbps) → /tmp/livecore-verify/capture/Livecore_2026-12-19_12-16-48.mp4
+[2026-12-19_12-16-48] [compose] fonte de texto: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+[2026-12-19_12-16-48] [ffmpeg-record] [aist#1:0/pcm_s16le @ 0x5a5860050040] Guessed Channel Layout: stereo
+[2026-12-19_12-16-49] [stats-record] fps=60.0 frames=60 lateTicks=0 composeAvgMs=14.600000381469727 writeAvgMs=2.2 writeMaxMs=17.62 kbps=2097 reconnects=0 paused=false
+[2026-12-19_12-16-50] [stats-record] fps=59.8 frames=121 lateTicks=0 composeAvgMs=14.539999961853027 writeAvgMs=2.03 writeMaxMs=17.62 kbps=2056 reconnects=0 paused=false
+[2026-12-19_12-16-51] [stats-record] fps=60.3 frames=182 lateTicks=0 composeAvgMs=14.380000114440918 writeAvgMs=1.99 writeMaxMs=17.62 kbps=2072 reconnects=0 paused=false
+[2026-12-19_12-16-52] [stats-record] fps=60.0 frames=242 lateTicks=0 composeAvgMs=14.260000228881836 writeAvgMs=1.89 writeMaxMs=17.62 kbps=0 reconnects=0 paused=false
+[2026-12-19_12-16-53] [engine] [record] sessão encerrada: ok=true frames=299 duração=5055ms tamanho=1263343B erro=None
+[2026-12-19_12-16-53] [e2e-record-done] {"composeAvgMs":14.199999809265137,"durationMs":5055,"error":null,"frames":299,"kind":"record","lateTicks":0,"ok":true,"path":"/tmp/livecore-verify/capture/Livecore_2026-12-19_12-16-48.mp4","reconnects":0,"size":1263343,"writeAvgMs":1.88,"writeMaxMs":17.62}
+[2026-12-19_12-16-53] [e2e-status] {"audio":{"desk":0,"master":0.07567500323057175,"mic":0.13387881219387054,"synthetic":true},"sessions":{},"slots":[{"consumed":146,"dropped":1,"generation":4,"hasFrame":true,"height":720,"key":"monitor:DP-2","received":147,"width":1280}]}
+[2026-12-19_12-16-53] [e2e-framestats] {"meta":47,"pulled":47,"delivered":47,"coalesced":0,"errors":0,"lastAt":6174}
+[2026-12-19_12-16-53] [e2e-vu] {"raw":{"mic":0.13387881219387054,"desk":0,"master":0.07567500323057175},"levels":{"ch-mic":0.6249763733254601,"ch-desk":0,"ch-master":0.548742717681785},"synthetic":true}
+[2026-12-19_12-16-53] [e2e-end] ok
+[2026-12-19_13-05-34] [app] Livecore Studio V1.2.0 iniciado (Tauri/WebKitGTK + motor nativo)
+[2026-12-19_13-05-34] [ui] app_info v=1.2.0 ffmpeg=/usr/bin/ffmpeg synth=true previewFps=12
+[2026-12-19_13-05-35] [ui] piloto E2E ativo: {"capture":true,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/livecore-verify/capture","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_13-05-35] [e2e-start] {"capture":true,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":null,"liveUrl":null,"outDir":"/tmp/livecore-verify/capture","pauseMs":null,"quit":true,"recordMs":5000,"width":1280}
+[2026-12-19_13-05-35] [capture-helper] auxiliar iniciado (geração 1, script /home/unity/.cache/livecore-studio/capture-helper.py)
+[2026-12-19_13-05-35] [e2e-helper-sources] {"ok":true,"monitors":1,"windows":3}
+[2026-12-19_13-05-35] [e2e-acquire] {"captureType":"crop","format":"image/jpeg","fps":30,"generation":4,"handle":"/org/gnome/Mutter/ScreenCast/Stream/u63","height":720,"monitor":{"connector":"DP-2","height":1440,"width":2560,"x":0,"y":0},"ok":true,"sourceHeight":1440,"sourceId":"monitor:DP-2","sourceWidth":2560,"streamId":"monitor:DP-2","width":1280}
+[2026-12-19_13-05-35] [e2e-scene] {"audio":{"desk":0,"master":0,"mic":0,"synthetic":true},"ok":true,"synthetic":true}
+[2026-12-19_13-05-35] [e2e-record-begin] ms=5000
+[2026-12-19_13-05-35] [engine] FFmpeg iniciado (record, 1280x720@60, 18350 kbps) → /tmp/livecore-verify/capture/Livecore_2026-12-19_13-05-35.mp4
+[2026-12-19_13-05-35] [compose] fonte de texto: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+[2026-12-19_13-05-35] [ffmpeg-record] [aist#1:0/pcm_s16le @ 0x5d831965e040] Guessed Channel Layout: stereo
+[2026-12-19_13-05-36] [stats-record] fps=60.0 frames=61 lateTicks=0 composeAvgMs=13.9399995803833 writeAvgMs=1.89 writeMaxMs=20.0 kbps=2064 reconnects=0 paused=false
+[2026-12-19_13-05-37] [stats-record] fps=60.0 frames=121 lateTicks=0 composeAvgMs=13.84000015258789 writeAvgMs=1.64 writeMaxMs=20.0 kbps=2096 reconnects=0 paused=false
+[2026-12-19_13-05-38] [stats-record] fps=60.1 frames=182 lateTicks=0 composeAvgMs=13.819999694824219 writeAvgMs=1.56 writeMaxMs=20.0 kbps=2065 reconnects=0 paused=false
+[2026-12-19_13-05-39] [stats-record] fps=60.0 frames=243 lateTicks=0 composeAvgMs=13.949999809265137 writeAvgMs=1.54 writeMaxMs=20.0 kbps=2064 reconnects=0 paused=false
+[2026-12-19_13-05-40] [engine] [record] sessão encerrada: ok=true frames=299 duração=5034ms tamanho=1310993B erro=None
+[2026-12-19_13-05-40] [e2e-record-done] {"composeAvgMs":13.84000015258789,"durationMs":5034,"error":null,"frames":299,"kind":"record","lateTicks":0,"ok":true,"path":"/tmp/livecore-verify/capture/Livecore_2026-12-19_13-05-35.mp4","reconnects":0,"size":1310993,"writeAvgMs":1.51,"writeMaxMs":20}
+[2026-12-19_13-05-40] [e2e-status] {"audio":{"desk":0,"master":0.07645579427480698,"mic":0.13526013493537903,"synthetic":true},"sessions":{},"slots":[{"consumed":148,"dropped":1,"generation":4,"hasFrame":true,"height":720,"key":"monitor:DP-2","received":149,"width":1280}]}
+[2026-12-19_13-05-40] [e2e-framestats] {"meta":48,"pulled":48,"delivered":48,"coalesced":0,"errors":0,"lastAt":6264}
+[2026-12-19_13-05-40] [e2e-vu] {"raw":{"mic":0.1327223777770996,"desk":0,"master":0.07502132654190063},"levels":{"ch-mic":0.6248496064947976,"ch-desk":0,"ch-master":0.5486159406136678},"synthetic":true}
+[2026-12-19_13-05-41] [e2e-end] ok

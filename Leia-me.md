@@ -1,135 +1,128 @@
-<div align="center">
-  <img src="logo.svg" alt="Livecore Studio Logo" width="96" height="96" />
-  <h1>Livecore Studio v1.0.0</h1>
-  <p><strong>Estúdio Minimalista, Moderno e Edge-to-Edge de Transmissão e Produção ao Vivo</strong></p>
-  <p>
-    Compatível com <strong>Linux (Wayland & X11: .deb, .AppImage, .sh)</strong>, <strong>Android (12 a 17: .apk)</strong> e <strong>Navegadores Modernos</strong> (Preview Standalone).
-  </p>
-</div>
+# Livecore Studio V1.2.0 — Notas da Versão
 
----
+**Motor nativo em Rust + FFmpeg, interface Tauri 2 / WebKitGTK, aceleração por hardware e
+captura GNOME/Wayland via XDG Desktop Portal + PipeWire.**
 
-## 📋 Sobre o Projeto
+Esta é a versão V1.2.0 do Livecore Studio: o aplicativo foi migrado do runtime Electron/Chromium
+(≈ 2 GB de RAM) para uma arquitetura nativa em duas camadas — UI leve em Tauri 2/WebKitGTK e motor
+Rust + FFmpeg executando composição, áudio e codificação fora da WebView.
 
-O **Livecore Studio** é um software completo de produção audiovisual e streaming ao vivo projetado com interface limpa, modular e responsiva (*edge-to-edge*). O foco do aplicativo é oferecer controle total sobre cenas, camadas, filtros em tempo real e mixagem de áudio com roteamento de efeitos, mantendo baixo consumo de recursos e alta fluidez em resoluções que vão do **SD (480p)** ao **4K UHD (3840×2160)** e formato **Vertical (1080×1920)** para TikTok, Reels e Shorts.
+## 📦 Instalação rápida (Linux)
 
----
-
-## ✨ Principais Funcionalidades
-
-### 🎬 Gerenciamento de Cenas & Palco Interativo
-* **Múltiplas Cenas em Abas:** Crie, duplique, reordene por arrastar e soltar (*drag-and-drop*) e configure resoluções, FPS (30/60), encoders e bitrates individuais por cena.
-* **Resoluções Suportadas:**
-  * `3840×2160` (4K UHD 16:9)
-  * `2560×1440` (2K QHD 16:9)
-  * `2048×1080` (2K Cinema)
-  * `1920×1080` (Full HD 1080p)
-  * `1080×1920` (Vertical — TikTok, Instagram Reels, YouTube Shorts)
-  * `1280×720` (HD 720p) e `720×480` (SD 480p)
-* **Encoders de Hardware e Software:** Suporte a `NVIDIA NVENC H.265`, `H.264 (x264)` e `VA-API Hardware Linux (AMD/Intel)` com controle de taxa `CBR` e `VBR`.
-* **Guias Magnéticas (Snap) e Prévia de Posicionamento:** Alinhamento automático ao centro e às bordas de outras camadas, além de visualização fantasma (*ghost preview*) antes de aplicar posições rápidas.
-* **Modo de Corte Direto no Palco:** Segure `ALT` (ou `ALT + CTRL` para corte espelhado) enquanto arrasta as alças de qualquer camada para recortar sem distorcer.
-* **Espiar Live (`Ctrl + E`):** Janela de prévia limpa do espectador (`1920×1080p`) sem bordas ou controles, disponível nos modos **Flutuante**, **Tela Cheia** ou **Janela Externa (Outro Monitor)**.
-
-### 🛠️ Ferramentas de Captura e Mídia
-No painel esquerdo (**Ferramentas**), você pode adicionar e configurar:
-1. **Vídeo:** Importação de arquivos de vídeo locais (`.mp4`, `.mkv`, `.webm`).
-2. **Áudio:** Auto-detecção real de microfones, mesas de som e áudio interno (PipeWire/PulseAudio) ou importação de arquivos `.mp3` e `.wav` com geração automática de **forma de onda (waveform) transparente** diretamente na cena.
-3. **Cam:** Detecção automática de webcams físicas (`/dev/video*` V4L2), clientes virtuais (Iriun, Camcorder) e **IP Cam (`HTTP` / `RTSP`)**, com integração recomendada ao [Camcore Suite](https://github.com/Solmus/Camcore-Suite).
-4. **Imagem:** Sobreposições, logos, overlays e artes (`.png`, `.jpg`, `.webp`, `.svg`).
-5. **Janela:** Captura de monitores primário/secundário ou janelas específicas de aplicativos e jogos.
-6. **Texto:** Títulos e letreiros dinâmicos personalizáveis diretamente no palco.
-7. **Slides:** Apresentações sequenciais com suporte a `PDF`, `PNG`, `JPG`, `GIF` e `SVG` com transições automáticas ou manuais.
-8. **Fundo:** Planos de fundo sólidos, degradês de estúdio e fundos para Chroma Key.
-
-### 🎨 Filtros, Máscaras e Molduras de Camada
-Acessíveis pelo menu superior **Filtros** ou com **duplo clique / clique direito** sobre qualquer camada:
-* **Filtros de Imagem e Vídeo:** `LUT`, `Chroma KEY`, `Color Key`, `SDR em HDR`, `Correção de cor`, `Nitidez` e `Remover ruído`.
-* **Recortes Geométricos (Máscaras):** Retangular, Redondo (Elipse), Triangular e Estrela.
-* **Molduras:** Contorno, Degradê, Desfoque (*Blur*), Brilho (*Glow*) e Sombra Projetada.
-* **Organização de Camadas:** Agrupamento em pastas arrastando uma camada para a base de outra, coloração por paleta/degradê automático e lixeira por arraste.
-
-### 🎚️ Mixer de Áudio Modular e Roteamento FX
-* **Canais Independentes:** Controle individual de volume com fader vertical dinâmico, medidor VU em tempo real, *Mudo*, *Monitoramento (retorno)* e alternância *Estéreo / Mono*.
-* **Roteadores de Efeitos:** Arraste um efeito/plugin de um canal e solte sobre outro canal para roteá-lo instantaneamente.
-* **Plugins Nativos & VST:** Suporte a pastas `.vst` / `.vst3` e efeitos integrados (*Redutor de Ruído IA, Compressor Dinâmico, Equalizador Paramétrico 8-Band, Reverb Studio Plate, Chorus Estéreo, Pitch Shifter, Ganho & Limiter, Synth Pad e Piano Rhodes VST*).
-* **Redimensionamento Inteligente:** Ajuste altura (`Scroll`), largura (`Shift + Scroll`) ou ambos (`ALT + Scroll`) diretamente sobre o mixer.
-
-### 📡 Protocolos de Transmissão e Chat Flutuante
-* **Protocolos Suportados:** `RTMP / RTMPS`, `SRT` (baixa latência < 1s), `WebRTC` (ultrabaixa latência < 0,5s) e `HLS`.
-* **Semáforo de Bitrate:** Indicador visual em tempo real (`kbps`) da saúde da conexão durante a live.
-* **Chat da Live:** Janela flutuante semitransparente com controle de opacidade ao vincular contas (**YouTube, TikTok, Meta/Instagram/Facebook ou Discord**).
-
-### 🖥️ Interface Customizável
-* **Temas:** Alternância instantânea entre **Tema Escuro** e **Tema Claro** (`ALT + Ç`).
-* **Escala da Interface e Textos:** Ajuste fino de `100%` a `200%` (`ALT + J`).
-* **Modos de Exibição:** *Ícones + Textos*, *Apenas Ícones* (`ALT + I`) ou *Textos Apenas*, além de ícones vazados ou preenchidos (`ALT + U`).
-
----
-
-## ⌨️ Atalhos de Teclado Principais
-
-| Atalho | Ação |
-| :--- | :--- |
-| `Ctrl + Z` | Desfazer última alteração na cena/camadas |
-| `Ctrl + E` | Abrir / Fechar janela **Espiar Live** (`1920×1080p`) |
-| `Ctrl + 0` | Enquadrar palco automaticamente (*Auto-Fit*) |
-| `+` / `-` | Aumentar / Diminuir zoom do palco |
-| `DEL` | Excluir camada(s) selecionada(s) (com confirmação) |
-| `ESC` | Fechar janela Espiar ou cancelar modal ativo |
-| `Setas` / `Shift + Setas` | Mover camada selecionada pixel a pixel (ou passo acelerado) |
-| `[` / `]` | Subir ou descer camada na ordem de exibição |
-| `Shift + [` / `Shift + ]` | Mover camada para o topo ou para o final |
-| `ALT + F` | Retrair / Expandir painel de **Ferramentas** |
-| `ALT + Y` | Retrair / Expandir painel de **Camadas** |
-| `ALT + M` | Ocultar / Mostrar **Mixer de Áudio** |
-| `ALT + E` | Resetar layout padrão dos painéis |
-| `ALT + Ç` | Alternar Tema Claro / Escuro |
-| `ALT + I` | Alternar modo de exibição (Ícones + Textos / Apenas Ícones / Textos) |
-| `ALT + 1..5` | Alternar rapidamente entre as Cenas 1 a 5 |
-
----
-
-## 🚀 Como Usar e Compilar
-
-### 1. Teste Imediato no Navegador (Sem Instalação)
-Basta abrir o arquivo `index.html` (estúdio completo) ou `preview.html` (visualizador standalone) diretamente em qualquer navegador moderno (Chrome, Chromium, Firefox, Brave ou Edge).
-
-### 2. Compilação Nativa (Linux & Android)
-Certifique-se de ter **Node.js (v18+)** e **npm** instalados no sistema:
+Baixe os arquivos desta release e instale o pacote `.deb`:
 
 ```bash
-# 1. Clone o repositório ou extraia o pacote
-git clone https://github.com/solmus/livecore-studio.git
-cd livecore_studio_v1_0
-
-# 2. Instale as dependências
-npm install
-
-# 3. Compile os pacotes desejados (gerados na pasta dist/)
-npm run build:deb       # Pacote Debian/Ubuntu/Linux Mint (dist/livecore_studio_v1_0.deb)
-npm run build:appimage  # Executável universal Linux (dist/livecore_studio_v1_0.AppImage)
-npm run build:sh        # Instalador portátil auto-executável (dist/livecore_studio_v1_0.sh)
-npm run build:apk       # Aplicativo Android 12–17 (dist/livecore_studio_v1_0.apk - requer Android SDK)
+sudo apt install ./livecore-studio_1.2.0_amd64.deb
+sha256sum -c livecore-studio_1.2.0_amd64.deb.sha256   # opcional
 ```
 
-Ou execute o script automatizado para compilar todas as plataformas de uma vez:
-```bash
-bash build_all.sh
-```
+Abra **Livecore Studio** pelo menu de aplicativos ou rode `livecore-studio`.
+
+## ✅ Validado nesta versão
+
+- Gravação de vídeo + áudio em 1920×1080@60 (MP4 H.264/HEVC + AAC 48 kHz) sem *late ticks*.
+- Gravação em 1280×720@30 (e demais resoluções menores) com composição direta na resolução final.
+- Pausa/retomada mantendo arquivo CFR válido (quadro congelado + silêncio).
+- Live RTMP local + reconexão automática.
+- Captura real de tela via Mutter ScreenCast e via XDG Portal + PipeWire (GNOME/Wayland).
+- Codificação por hardware NVENC (HEVC/H.264) com probe automático e fallback `libx264`; caminho
+  VA-API com detecção/fallback automático.
+- Pico de memória: **449 MB em repouso** e **1.011 MB gravando 1080p60**.
+- `cargo test --lib --release`: **16 testes ok** (+ 4 testes ao vivo ignorados por padrão).
+- `scripts/verify-migration.sh --no-build`: **PASS=58 FAIL=0**.
+
+## 🚀 Destaques
+
+### Arquitetura Tauri 2 + Rust/FFmpeg
+- Sem Electron/Chromium: processos do app = binário Rust + WebKitGTK + auxiliar de captura + FFmpeg.
+- Binário único (~10 MB) com UI e auxiliar de captura embutidos.
+- Contrato `window.livecoreAPI` e configurações em `~/.config/livecore-studio/` preservados.
+
+### Captura GNOME/Wayland (Portal ScreenCast + PipeWire)
+- Seletor nativo do GNOME capturando direto a tela ou a janela escolhida, sem recorte do monitor.
+- Composição janela-alvo + webcam sobreposta mesmo com o Livecore em tela cheia.
+- A própria janela do Livecore é excluída das fontes e do stream.
+- **O Livecore não se minimiza mais sozinho** ao abrir o seletor: permanece visível, o seletor abre
+  na frente e o foco volta para a janela principal ao fechar. Os diálogos nativos do app (pastas e
+  presets) abrem anexados à janela principal.
+- `restore_token` persistido em `~/.config/livecore-studio/portal-screencast.json` (modo `0600`).
+- Fallback legado para Mutter/X11 com `LIVECORE_CAPTURE_PORTAL=0`.
+
+### Aceleração por Hardware (NVENC / VA-API)
+- Listagem, teste e cache automáticos do encoder; cadeia `NVENC → VA-API → libx264`.
+- Fallback em tempo real para `libx264` se o encoder de hardware falhar no início da sessão.
+- Gravação em HEVC (`hevc_nvenc`, tag `hvc1`) ou H.264 conforme o codec escolhido; transmissão em
+  H.264 para compatibilidade.
+- Variáveis: `LIVECORE_HW_ENCODER`, `LIVECORE_VAAPI_DEVICE`, `LIVECORE_PRESET`,
+  `LIVECORE_RECORD_PRESET`.
+
+### Modo Ocioso e Desempenho em Jogos
+- Sem foco/minimizado e sem sessão, o pipeline do portal é **suspenso de verdade** (destruído,
+  mantendo a sessão/restore token), liberando GPU do Mutter para o jogo. Ao voltar o foco ou iniciar
+  sessão, o pipeline é recriado no mesmo node/sessão, sem reabrir o seletor.
+- A captura segue o FPS da sessão (30/60); ocioso em foco = 10 fps sem decodificar RGBA; auxiliar
+  com `nice 10`.
+- Correções no WebKit ocioso (transição do VU removida, atualizações escalonadas por foco) e
+  renderer SHM por padrão (`WEBKIT_DISABLE_DMABUF_RENDERER=1`) contra janela preta em NVIDIA.
+
+### Configuração de Gravação
+- Menu superior **Gravação** e menu de contexto (botão direito) no botão **Gravar**: Iniciar,
+  Pausar/Retomar, Parar, Configurar… e Abrir local de gravação.
+- Modal **Configurar Gravação** com o tema da UI e tooltips imediatos:
+  - Perfis Desempenho / Equilibrado / Qualidade.
+  - FPS 10–60; resolução de saída `Nativa` (1080p), 1920×1080, 1280×720, 854×480 e 640×360
+    (2K/4K ficam para uma próxima etapa).
+  - Codificador (auto/NVENC/VA-API/x264), codec (HEVC/H.264), preset NVENC `p1`–`p7` ou x264
+    `ultrafast`–`veryslow`, qualidade CRF/CQ 0–51, GOP 1–10 s, áudio AAC 64–320 kbps e pasta de
+    saída com seletor nativo.
+- Preferências persistidas em `settings.json` (`recordSettings`, `recordingsDir`).
+- Resoluções menores compõem direto na resolução final (sem compor em 1080p e escalar no FFmpeg),
+  reduzindo o custo por quadro (720p: `composeAvgMs` 12,1 → 5,9 ms; `writeAvgMs` 4,1 → 1,25 ms).
+
+### Zoom e Navegação da Área Live
+- Roda do mouse: zoom **ancorado no ponteiro** (o ponto apontado fica sob o cursor).
+- `+` / `-`: zoom usando o ponteiro ou o centro da área visível.
+- `Shift + scroll` e `Ctrl + Shift + scroll`: deslocamento horizontal da área live com ferramentas,
+  alcançando objetos nos cantos.
+- `Ctrl + scroll`: rolagem vertical.
+- `Ctrl + 0` / indicador de zoom: **Auto-Fit** da área útil entre painéis e mixer, centralizado e
+  sem barras de rolagem.
+
+### Melhorias de Interface
+- Mixer: menus de contexto, zoom que recolhe FX antes de retrair, canais redimensionáveis.
+- Camadas: soltar acima/abaixo, pastas por proximidade, `F2` para renomear, `DEL`/`Shift+DEL` com
+  confirmação e exclusão permanente sem desfazer.
+- Texto: editor estilizado (fonte, negrito/itálico, cor, contorno, sombra, brilho, alinhamento,
+  caixa alta/baixa) com painel flutuante e renderização no compositor Rust.
+- Tema claro: semáforo de qualidade/bitrate com contraste corrigido.
+- Corte não destrutivo com `ALT`/`ALT+CTRL`, máscaras e molduras acompanhando a área visível.
+
+## 🛠️ Correções
+
+- Livecore deixou de se minimizar durante o seletor nativo do portal; seletor e diálogos nativos
+  abrem à frente da janela principal.
+- `GDK_BACKEND=x11` e `WEBKIT_DISABLE_DMABUF_RENDERER=1` definidos por padrão pelo binário (podem
+  ser sobrescritos pelo ambiente).
+- Fim da janela preta ao maximizar/redimensionar no WebKitGTK com drivers NVIDIA.
+- Correção da direção do `Shift + scroll` no mixer quando o WebKit/GTK entrega o giro em `deltaX`.
+- A captura em modo ocioso não mantém mais o Mutter compondo quadros para o ScreenCast.
+
+## ⚠️ Limitações Conhecidas
+
+- Captura limitada a 1920×1080; saída 2K/4K ainda não disponível.
+- Processamento dos módulos de efeitos/plugins de áudio ainda não implementado (interface presente).
+- Captura de tela usa auxiliar Python embutido; reimplementação nativa em Rust é fase 2.
+- Decodificação nativa de vídeo para itens de mídia e janela externa de prévia/projeção pendentes.
+- Webcam V4L2 validada com câmera virtual Camcore; webcam física depende de dispositivo/driver.
+- VA-API depende de GPU/driver compatíveis (fallback automático para NVENC/`libx264`).
+
+## 📚 Documentação e Suporte
+
+- Manual completo, atalhos e solução de problemas: `README.md` do repositório.
+- Arquitetura e decisões técnicas: `docs/MIGRACAO-TAURI-RUST.md`.
+- Relatório de verificação e evidências: `docs/RELATORIO-FINAL.md` e `docs/evidencias/`.
+- Problemas e sugestões: [github.com/Solmus/livecore-studio/issues](https://github.com/Solmus/livecore-studio/issues).
 
 ---
 
-## 🔗 Links e Comunidade
-
-* **Repositório Oficial & Atualizações:** [github.com/solmus](https://www.github.com/solmus)
-* **Camcore Suite (Suporte avançado a IP Cam e Câmeras Virtuais):** [github.com/Solmus/Camcore-Suite](https://github.com/Solmus/Camcore-Suite)
-* **Comunidade no Discord:** [Entrar no Discord](https://discord.gg/yp6xeVXNv)
-* **Canal no YouTube:** [@unityimport](https://www.youtube.com/@unityimport?sub_confirmation=1)
-* **Apoiar o Projeto:** [Contribuir via Nubank](https://nubank.com.br/cobrar/d3f480/6afa139c-effe-4354-b8ea-a24f342aba33)
-
----
-
-## 📄 Licença
-
-Distribuído sob a licença **MIT**. Desenvolvido por **Solmus**.
+**Licença:** MIT — Desenvolvido por **Solmus**.

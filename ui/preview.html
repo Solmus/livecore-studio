@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Livecore Studio — Prévia</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+    #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #frame { max-width: 100vw; max-height: 100vh; width: 100%; height: 100%; object-fit: contain; background: #000; }
+    #hint { position: fixed; left: 0; right: 0; bottom: 14px; text-align: center; color: #cbd5e1; font: 600 14px system-ui, sans-serif; text-shadow: 0 1px 3px #000; pointer-events: none; }
+    #hint.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <!--
+    Janela de prévia/projeção do V1.2 (Tauri/WebKitGTK). Não usa `require('electron')` nem
+    `ipcRenderer`: recebe os quadros por evento Tauri (`preview-frame`, JPEG em data URL) e
+    fecha com Esc, duplo clique ou pelo comando `peek_close` da janela principal.
+    A abertura automática desta janela está prevista para a fase 2 (projeção nativa).
+  -->
+  <div id="wrap"><img id="frame" alt="Prévia do Livecore Studio" /></div>
+  <div id="hint">Prévia do Livecore Studio V1.2 — aguardando quadros do motor nativo…</div>
+  <script>
+    (function () {
+      'use strict';
+      var T = window.__TAURI__ || {};
+      var invoke = T.core && T.core.invoke;
+      var listen = T.event && T.event.listen;
+      var img = document.getElementById('frame');
+      var hint = document.getElementById('hint');
+      function show(url) {
+        if (!url) return;
+        img.src = url;
+        hint.classList.add('hidden');
+      }
+      if (typeof listen === 'function') {
+        listen('preview-frame', function (e) { show(e && e.payload && e.payload.dataUrl); }).catch(function () {});
+      }
+      function close() { try { if (invoke) invoke('peek_close'); } catch (_) {} try { window.close(); } catch (_) {} }
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      document.addEventListener('dblclick', close);
+    })();
+  </script>
+</body>
+</html>

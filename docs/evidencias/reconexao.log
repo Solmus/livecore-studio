@@ -1,0 +1,144 @@
+[2026-12-19_12-11-08] [app] Livecore Studio V1.2.0 iniciado (Tauri/WebKitGTK + motor nativo)
+[2026-12-19_12-11-09] [ui] app_info v=1.2.0 ffmpeg=/usr/bin/ffmpeg synth=true previewFps=12
+[2026-12-19_12-11-10] [ui] piloto E2E ativo: {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":12000,"liveUrl":"rtmp://127.0.0.1:1936/live/test","outDir":null,"pauseMs":null,"quit":true,"recordMs":null,"width":1280}
+[2026-12-19_12-11-10] [e2e-start] {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":12000,"liveUrl":"rtmp://127.0.0.1:1936/live/test","outDir":null,"pauseMs":null,"quit":true,"recordMs":null,"width":1280}
+[2026-12-19_12-11-10] [e2e-scene] {"audio":{"desk":0,"master":0,"mic":0,"synthetic":true},"ok":true,"synthetic":true}
+[2026-12-19_12-11-10] [e2e-live-begin] rtmp://127.0.0.1:1936/live/test ms=12000
+[2026-12-19_12-11-10] [engine] FFmpeg iniciado (live, 1280x720@60, 18350 kbps) → rtmp://127.0.0.1:1936/••••
+[2026-12-19_12-11-10] [compose] fonte de texto: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+[2026-12-19_12-11-10] [ffmpeg-live] [aist#1:0/pcm_s16le @ 0x5e44323d7040] Guessed Channel Layout: stereo
+[2026-12-19_12-11-11] [stats-live] fps=60.4 frames=61 lateTicks=0 composeAvgMs=8.970000267028809 writeAvgMs=5.83 writeMaxMs=274.01 kbps=18350 reconnects=0 paused=false
+[2026-12-19_12-11-12] [stats-live] fps=60.0 frames=121 lateTicks=0 composeAvgMs=8.829999923706055 writeAvgMs=3.5 writeMaxMs=274.01 kbps=18350 reconnects=0 paused=false
+[2026-12-19_12-11-12] [ffmpeg-live] [aost#0:1/aac @ 0x5e44323dbc40] Error submitting a packet to the muxer: Connection reset by peer
+[2026-12-19_12-11-12] [ffmpeg-live] Last message repeated 1 times
+[2026-12-19_12-11-12] [ffmpeg-live] [out#0/flv @ 0x5e44323d7480] Error muxing a packet
+[2026-12-19_12-11-12] [ffmpeg-live] [out#0/flv @ 0x5e44323d7480] Task finished with error code: -104 (Connection reset by peer)
+[2026-12-19_12-11-12] [ffmpeg-live] [out#0/flv @ 0x5e44323d7480] Terminating thread with return code -104 (Connection reset by peer)
+[2026-12-19_12-11-12] [ffmpeg-live] [out#0/flv @ 0x5e44323d7480] Error writing trailer: Connection reset by peer
+[2026-12-19_12-11-12] [ffmpeg-live] [out#0/flv @ 0x5e44323d7480] Error closing file: Broken pipe
+[2026-12-19_12-11-12] [engine] [live] conexão perdida ([out#0/flv @ 0x5e44323d7480] Task finished with error code: -104 (Connection reset by peer) | [out#0/flv @ 0x5e44323d7480] Terminating thread with return code -104 (Connection reset by peer) | [out#0/flv @ 0x5e44323d7480] Error writing trailer: Connection reset by peer | [out#0/flv @ 0x5e44323d7480] Error closing file: Broken pipe); reconexão 1/3
+[2026-12-19_12-11-14] [engine] FFmpeg iniciado (live, 1280x720@60, 18350 kbps) → rtmp://127.0.0.1:1936/••••
+[2026-12-19_12-11-14] [engine] [live] reconectado (tentativa 1)
+[2026-12-19_12-11-14] [stats-live] fps=13.6 frames=158 lateTicks=0 composeAvgMs=8.859999656677246 writeAvgMs=3.48 writeMaxMs=274.01 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-11-15] [ffmpeg-live] [aist#1:0/pcm_s16le @ 0x58ae24501040] Guessed Channel Layout: stereo
+[2026-12-19_12-11-15] [stats-live] fps=60.6 frames=219 lateTicks=0 composeAvgMs=8.869999885559082 writeAvgMs=4.36 writeMaxMs=316.23 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-11-16] [stats-live] fps=60.3 frames=280 lateTicks=0 composeAvgMs=8.829999923706055 writeAvgMs=3.67 writeMaxMs=316.23 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-11-17] [stats-live] fps=60.0 frames=341 lateTicks=0 composeAvgMs=8.760000228881836 writeAvgMs=3.22 writeMaxMs=316.23 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-11-18] [stats-live] fps=60.0 frames=401 lateTicks=0 composeAvgMs=8.699999809265137 writeAvgMs=2.96 writeMaxMs=316.23 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-11-19] [stats-live] fps=60.0 frames=461 lateTicks=0 composeAvgMs=8.710000038146973 writeAvgMs=2.73 writeMaxMs=316.23 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-11-20] [stats-live] fps=60.1 frames=522 lateTicks=0 composeAvgMs=8.630000114440918 writeAvgMs=2.58 writeMaxMs=316.23 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-11-21] [stats-live] fps=60.0 frames=582 lateTicks=0 composeAvgMs=8.569999694824219 writeAvgMs=2.46 writeMaxMs=316.23 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-11-22] [engine] [live] sessão encerrada: ok=true frames=593 duração=12017ms tamanho=0B erro=None
+[2026-12-19_12-11-22] [e2e-live-done] {"composeAvgMs":8.579999923706055,"durationMs":12017,"error":null,"frames":593,"kind":"live","lateTicks":0,"ok":true,"path":null,"reconnects":1,"size":0,"writeAvgMs":2.43,"writeMaxMs":316.23}
+[2026-12-19_12-11-22] [e2e-status] {"audio":{"desk":0,"master":0.07558940351009369,"mic":0.13372738659381866,"synthetic":true},"sessions":{},"slots":[]}
+[2026-12-19_12-11-22] [e2e-framestats] {"meta":0,"pulled":0,"delivered":0,"coalesced":0,"errors":0,"lastAt":0}
+[2026-12-19_12-11-22] [e2e-vu] {"raw":{"mic":0.13372738659381866,"desk":0,"master":0.07558940351009369},"levels":{"ch-mic":0.6249685560561521,"ch-desk":0,"ch-master":0.5487348782160674},"synthetic":true}
+[2026-12-19_12-11-22] [e2e-end] ok
+[2026-12-19_12-14-03] [app] Livecore Studio V1.2.0 iniciado (Tauri/WebKitGTK + motor nativo)
+[2026-12-19_12-14-04] [ui] app_info v=1.2.0 ffmpeg=/usr/bin/ffmpeg synth=true previewFps=12
+[2026-12-19_12-14-05] [ui] piloto E2E ativo: {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":12000,"liveUrl":"rtmp://127.0.0.1:1936/live/test","outDir":null,"pauseMs":null,"quit":true,"recordMs":null,"width":1280}
+[2026-12-19_12-14-05] [e2e-start] {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":12000,"liveUrl":"rtmp://127.0.0.1:1936/live/test","outDir":null,"pauseMs":null,"quit":true,"recordMs":null,"width":1280}
+[2026-12-19_12-14-05] [e2e-scene] {"audio":{"desk":0,"master":0,"mic":0,"synthetic":true},"ok":true,"synthetic":true}
+[2026-12-19_12-14-05] [e2e-live-begin] rtmp://127.0.0.1:1936/live/test ms=12000
+[2026-12-19_12-14-05] [engine] FFmpeg iniciado (live, 1280x720@60, 18350 kbps) → rtmp://127.0.0.1:1936/••••
+[2026-12-19_12-14-05] [compose] fonte de texto: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+[2026-12-19_12-14-05] [ffmpeg-live] [aist#1:0/pcm_s16le @ 0x60dc30e49040] Guessed Channel Layout: stereo
+[2026-12-19_12-14-06] [stats-live] fps=60.4 frames=61 lateTicks=0 composeAvgMs=9.0 writeAvgMs=5.95 writeMaxMs=271.07 kbps=18350 reconnects=0 paused=false
+[2026-12-19_12-14-07] [stats-live] fps=60.0 frames=121 lateTicks=0 composeAvgMs=8.859999656677246 writeAvgMs=3.56 writeMaxMs=271.07 kbps=18350 reconnects=0 paused=false
+[2026-12-19_12-14-08] [ffmpeg-live] [aost#0:1/aac @ 0x60dc30e4dc40] Error submitting a packet to the muxer: Connection reset by peer
+[2026-12-19_12-14-08] [ffmpeg-live] Last message repeated 1 times
+[2026-12-19_12-14-08] [ffmpeg-live] [out#0/flv @ 0x60dc30e49480] Error muxing a packet
+[2026-12-19_12-14-08] [ffmpeg-live] [out#0/flv @ 0x60dc30e49480] Task finished with error code: -104 (Connection reset by peer)
+[2026-12-19_12-14-08] [ffmpeg-live] [out#0/flv @ 0x60dc30e49480] Terminating thread with return code -104 (Connection reset by peer)
+[2026-12-19_12-14-08] [ffmpeg-live] [out#0/flv @ 0x60dc30e49480] Error writing trailer: Connection reset by peer
+[2026-12-19_12-14-08] [ffmpeg-live] [out#0/flv @ 0x60dc30e49480] Error closing file: Broken pipe
+[2026-12-19_12-14-08] [engine] [live] conexão perdida ([out#0/flv @ 0x60dc30e49480] Task finished with error code: -104 (Connection reset by peer) | [out#0/flv @ 0x60dc30e49480] Terminating thread with return code -104 (Connection reset by peer) | [out#0/flv @ 0x60dc30e49480] Error writing trailer: Connection reset by peer | [out#0/flv @ 0x60dc30e49480] Error closing file: Broken pipe); reconexão 1/3
+[2026-12-19_12-14-10] [engine] FFmpeg iniciado (live, 1280x720@60, 18350 kbps) → rtmp://127.0.0.1:1936/••••
+[2026-12-19_12-14-10] [engine] [live] reconectado (tentativa 1)
+[2026-12-19_12-14-10] [stats-live] fps=13.6 frames=158 lateTicks=0 composeAvgMs=8.829999923706055 writeAvgMs=3.44 writeMaxMs=271.07 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-14-10] [ffmpeg-live] [aist#1:0/pcm_s16le @ 0x63ecce73c040] Guessed Channel Layout: stereo
+[2026-12-19_12-14-11] [stats-live] fps=60.6 frames=219 lateTicks=0 composeAvgMs=8.850000381469727 writeAvgMs=4.33 writeMaxMs=313.04 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-14-12] [stats-live] fps=60.1 frames=280 lateTicks=0 composeAvgMs=8.760000228881836 writeAvgMs=3.63 writeMaxMs=313.04 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-14-13] [stats-live] fps=60.0 frames=340 lateTicks=0 composeAvgMs=8.739999771118164 writeAvgMs=3.17 writeMaxMs=313.04 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-14-14] [stats-live] fps=60.0 frames=401 lateTicks=0 composeAvgMs=8.6899995803833 writeAvgMs=2.86 writeMaxMs=313.04 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-14-15] [stats-live] fps=59.6 frames=461 lateTicks=0 composeAvgMs=8.720000267028809 writeAvgMs=2.64 writeMaxMs=313.04 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-14-16] [stats-live] fps=60.4 frames=522 lateTicks=0 composeAvgMs=8.770000457763672 writeAvgMs=2.49 writeMaxMs=313.04 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-14-17] [stats-live] fps=60.0 frames=582 lateTicks=0 composeAvgMs=8.680000305175781 writeAvgMs=2.35 writeMaxMs=313.04 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-14-17] [engine] [live] sessão encerrada: ok=true frames=593 duração=12037ms tamanho=0B erro=None
+[2026-12-19_12-14-17] [e2e-live-done] {"composeAvgMs":8.6899995803833,"durationMs":12037,"error":null,"frames":593,"kind":"live","lateTicks":0,"ok":true,"path":null,"reconnects":1,"size":0,"writeAvgMs":2.32,"writeMaxMs":313.04}
+[2026-12-19_12-14-17] [e2e-status] {"audio":{"desk":0,"master":0.07645220309495926,"mic":0.13525378704071045,"synthetic":true},"sessions":{},"slots":[]}
+[2026-12-19_12-14-17] [e2e-framestats] {"meta":0,"pulled":0,"delivered":0,"coalesced":0,"errors":0,"lastAt":0}
+[2026-12-19_12-14-17] [e2e-vu] {"raw":{"mic":0.13372738659381866,"desk":0,"master":0.07558940351009369},"levels":{"ch-mic":0.6249685560561521,"ch-desk":0,"ch-master":0.5487348782160674},"synthetic":true}
+[2026-12-19_12-14-17] [e2e-end] ok
+[2026-12-19_12-16-29] [app] Livecore Studio V1.2.0 iniciado (Tauri/WebKitGTK + motor nativo)
+[2026-12-19_12-16-30] [ui] app_info v=1.2.0 ffmpeg=/usr/bin/ffmpeg synth=true previewFps=12
+[2026-12-19_12-16-31] [ui] piloto E2E ativo: {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":12000,"liveUrl":"rtmp://127.0.0.1:1936/live/test","outDir":null,"pauseMs":null,"quit":true,"recordMs":null,"width":1280}
+[2026-12-19_12-16-31] [e2e-start] {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":12000,"liveUrl":"rtmp://127.0.0.1:1936/live/test","outDir":null,"pauseMs":null,"quit":true,"recordMs":null,"width":1280}
+[2026-12-19_12-16-31] [e2e-scene] {"audio":{"desk":0,"master":0,"mic":0,"synthetic":true},"ok":true,"synthetic":true}
+[2026-12-19_12-16-31] [e2e-live-begin] rtmp://127.0.0.1:1936/live/test ms=12000
+[2026-12-19_12-16-31] [engine] FFmpeg iniciado (live, 1280x720@60, 18350 kbps) → rtmp://127.0.0.1:1936/••••
+[2026-12-19_12-16-31] [compose] fonte de texto: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+[2026-12-19_12-16-31] [ffmpeg-live] [aist#1:0/pcm_s16le @ 0x5e30bf686040] Guessed Channel Layout: stereo
+[2026-12-19_12-16-32] [stats-live] fps=60.4 frames=61 lateTicks=0 composeAvgMs=8.640000343322754 writeAvgMs=5.79 writeMaxMs=271.73 kbps=18350 reconnects=0 paused=false
+[2026-12-19_12-16-33] [stats-live] fps=60.0 frames=122 lateTicks=0 composeAvgMs=8.6899995803833 writeAvgMs=3.44 writeMaxMs=271.73 kbps=18350 reconnects=0 paused=false
+[2026-12-19_12-16-34] [ffmpeg-live] [aost#0:1/aac @ 0x5e30bf68ac40] Error submitting a packet to the muxer: Connection reset by peer
+[2026-12-19_12-16-34] [ffmpeg-live] Last message repeated 1 times
+[2026-12-19_12-16-34] [ffmpeg-live] [out#0/flv @ 0x5e30bf686480] Error muxing a packet
+[2026-12-19_12-16-34] [ffmpeg-live] [out#0/flv @ 0x5e30bf686480] Task finished with error code: -104 (Connection reset by peer)
+[2026-12-19_12-16-34] [ffmpeg-live] [out#0/flv @ 0x5e30bf686480] Terminating thread with return code -104 (Connection reset by peer)
+[2026-12-19_12-16-34] [ffmpeg-live] [out#0/flv @ 0x5e30bf686480] Error writing trailer: Connection reset by peer
+[2026-12-19_12-16-34] [ffmpeg-live] [out#0/flv @ 0x5e30bf686480] Error closing file: Broken pipe
+[2026-12-19_12-16-34] [engine] [live] conexão perdida ([out#0/flv @ 0x5e30bf686480] Task finished with error code: -104 (Connection reset by peer) | [out#0/flv @ 0x5e30bf686480] Terminating thread with return code -104 (Connection reset by peer) | [out#0/flv @ 0x5e30bf686480] Error writing trailer: Connection reset by peer | [out#0/flv @ 0x5e30bf686480] Error closing file: Broken pipe); reconexão 1/3
+[2026-12-19_12-16-36] [engine] FFmpeg iniciado (live, 1280x720@60, 18350 kbps) → rtmp://127.0.0.1:1936/••••
+[2026-12-19_12-16-36] [engine] [live] reconectado (tentativa 1)
+[2026-12-19_12-16-36] [stats-live] fps=13.3 frames=158 lateTicks=0 composeAvgMs=8.6899995803833 writeAvgMs=3.39 writeMaxMs=271.73 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-16-36] [ffmpeg-live] [aist#1:0/pcm_s16le @ 0x5e90c8da4040] Guessed Channel Layout: stereo
+[2026-12-19_12-16-37] [stats-live] fps=60.9 frames=219 lateTicks=0 composeAvgMs=8.760000228881836 writeAvgMs=4.28 writeMaxMs=308.75 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-16-38] [stats-live] fps=60.1 frames=280 lateTicks=0 composeAvgMs=8.699999809265137 writeAvgMs=3.6 writeMaxMs=308.75 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-16-39] [stats-live] fps=60.0 frames=340 lateTicks=0 composeAvgMs=8.710000038146973 writeAvgMs=3.17 writeMaxMs=308.75 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-16-40] [stats-live] fps=60.0 frames=401 lateTicks=0 composeAvgMs=8.640000343322754 writeAvgMs=2.88 writeMaxMs=308.75 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-16-41] [stats-live] fps=60.0 frames=462 lateTicks=0 composeAvgMs=8.630000114440918 writeAvgMs=2.66 writeMaxMs=308.75 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-16-42] [stats-live] fps=59.8 frames=522 lateTicks=0 composeAvgMs=8.65999984741211 writeAvgMs=2.5 writeMaxMs=308.75 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-16-43] [stats-live] fps=60.2 frames=583 lateTicks=0 composeAvgMs=8.630000114440918 writeAvgMs=2.38 writeMaxMs=308.75 kbps=18350 reconnects=1 paused=false
+[2026-12-19_12-16-43] [engine] [live] sessão encerrada: ok=true frames=593 duração=12017ms tamanho=0B erro=None
+[2026-12-19_12-16-43] [e2e-live-done] {"composeAvgMs":8.649999618530273,"durationMs":12017,"error":null,"frames":593,"kind":"live","lateTicks":0,"ok":true,"path":null,"reconnects":1,"size":0,"writeAvgMs":2.36,"writeMaxMs":308.75}
+[2026-12-19_12-16-43] [e2e-status] {"audio":{"desk":0,"master":0.07558940351009369,"mic":0.13372738659381866,"synthetic":true},"sessions":{},"slots":[]}
+[2026-12-19_12-16-43] [e2e-framestats] {"meta":0,"pulled":0,"delivered":0,"coalesced":0,"errors":0,"lastAt":0}
+[2026-12-19_12-16-43] [e2e-vu] {"raw":{"mic":0.13372738659381866,"desk":0,"master":0.07558940351009369},"levels":{"ch-mic":0.6249685560561521,"ch-desk":0,"ch-master":0.5487348782160674},"synthetic":true}
+[2026-12-19_12-16-43] [e2e-end] ok
+[2026-12-19_13-05-18] [app] Livecore Studio V1.2.0 iniciado (Tauri/WebKitGTK + motor nativo)
+[2026-12-19_13-05-18] [ui] app_info v=1.2.0 ffmpeg=/usr/bin/ffmpeg synth=true previewFps=12
+[2026-12-19_13-05-19] [ui] piloto E2E ativo: {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":12000,"liveUrl":"rtmp://127.0.0.1:1936/live/test","outDir":null,"pauseMs":null,"quit":true,"recordMs":null,"width":1280}
+[2026-12-19_13-05-19] [e2e-start] {"capture":false,"enabled":true,"height":720,"live2Ms":null,"live2Url":null,"liveMs":12000,"liveUrl":"rtmp://127.0.0.1:1936/live/test","outDir":null,"pauseMs":null,"quit":true,"recordMs":null,"width":1280}
+[2026-12-19_13-05-19] [e2e-scene] {"audio":{"desk":0,"master":0,"mic":0,"synthetic":true},"ok":true,"synthetic":true}
+[2026-12-19_13-05-19] [e2e-live-begin] rtmp://127.0.0.1:1936/live/test ms=12000
+[2026-12-19_13-05-19] [engine] FFmpeg iniciado (live, 1280x720@60, 18350 kbps) → rtmp://127.0.0.1:1936/••••
+[2026-12-19_13-05-19] [compose] fonte de texto: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+[2026-12-19_13-05-19] [ffmpeg-live] [aist#1:0/pcm_s16le @ 0x58bc8d82f040] Guessed Channel Layout: stereo
+[2026-12-19_13-05-20] [stats-live] fps=60.4 frames=61 lateTicks=0 composeAvgMs=8.640000343322754 writeAvgMs=5.89 writeMaxMs=275.06 kbps=18350 reconnects=0 paused=false
+[2026-12-19_13-05-21] [stats-live] fps=60.0 frames=122 lateTicks=0 composeAvgMs=8.640000343322754 writeAvgMs=3.55 writeMaxMs=275.06 kbps=18350 reconnects=0 paused=false
+[2026-12-19_13-05-22] [ffmpeg-live] [aost#0:1/aac @ 0x58bc8d833c40] Error submitting a packet to the muxer: Connection reset by peer
+[2026-12-19_13-05-22] [ffmpeg-live] Last message repeated 1 times
+[2026-12-19_13-05-22] [ffmpeg-live] [out#0/flv @ 0x58bc8d82f480] Error muxing a packet
+[2026-12-19_13-05-22] [ffmpeg-live] [out#0/flv @ 0x58bc8d82f480] Task finished with error code: -104 (Connection reset by peer)
+[2026-12-19_13-05-22] [ffmpeg-live] [out#0/flv @ 0x58bc8d82f480] Terminating thread with return code -104 (Connection reset by peer)
+[2026-12-19_13-05-22] [ffmpeg-live] [out#0/flv @ 0x58bc8d82f480] Error writing trailer: Connection reset by peer
+[2026-12-19_13-05-22] [ffmpeg-live] [out#0/flv @ 0x58bc8d82f480] Error closing file: Broken pipe
+[2026-12-19_13-05-22] [engine] [live] conexão perdida ([out#0/flv @ 0x58bc8d82f480] Task finished with error code: -104 (Connection reset by peer) | [out#0/flv @ 0x58bc8d82f480] Terminating thread with return code -104 (Connection reset by peer) | [out#0/flv @ 0x58bc8d82f480] Error writing trailer: Connection reset by peer | [out#0/flv @ 0x58bc8d82f480] Error closing file: Broken pipe); reconexão 1/3
+[2026-12-19_13-05-24] [engine] FFmpeg iniciado (live, 1280x720@60, 18350 kbps) → rtmp://127.0.0.1:1936/••••
+[2026-12-19_13-05-24] [engine] [live] reconectado (tentativa 1)
+[2026-12-19_13-05-24] [stats-live] fps=13.7 frames=159 lateTicks=0 composeAvgMs=8.65999984741211 writeAvgMs=3.37 writeMaxMs=275.06 kbps=18350 reconnects=1 paused=false
+[2026-12-19_13-05-24] [ffmpeg-live] [aist#1:0/pcm_s16le @ 0x63ed260b2040] Guessed Channel Layout: stereo
+[2026-12-19_13-05-25] [stats-live] fps=60.5 frames=220 lateTicks=0 composeAvgMs=8.649999618530273 writeAvgMs=4.32 writeMaxMs=318.94 kbps=18350 reconnects=1 paused=false
+[2026-12-19_13-05-26] [stats-live] fps=60.0 frames=280 lateTicks=0 composeAvgMs=8.619999885559082 writeAvgMs=3.64 writeMaxMs=318.94 kbps=18350 reconnects=1 paused=false
+[2026-12-19_13-05-27] [stats-live] fps=60.2 frames=341 lateTicks=0 composeAvgMs=8.630000114440918 writeAvgMs=3.21 writeMaxMs=318.94 kbps=18350 reconnects=1 paused=false
+[2026-12-19_13-05-28] [stats-live] fps=60.0 frames=401 lateTicks=0 composeAvgMs=8.670000076293945 writeAvgMs=2.93 writeMaxMs=318.94 kbps=18350 reconnects=1 paused=false
+[2026-12-19_13-05-29] [stats-live] fps=60.0 frames=462 lateTicks=0 composeAvgMs=8.630000114440918 writeAvgMs=2.7 writeMaxMs=318.94 kbps=18350 reconnects=1 paused=false
+[2026-12-19_13-05-30] [stats-live] fps=60.0 frames=523 lateTicks=0 composeAvgMs=8.609999656677246 writeAvgMs=2.54 writeMaxMs=318.94 kbps=18350 reconnects=1 paused=false
+[2026-12-19_13-05-31] [stats-live] fps=60.0 frames=584 lateTicks=0 composeAvgMs=8.619999885559082 writeAvgMs=2.42 writeMaxMs=318.94 kbps=18350 reconnects=1 paused=false
+[2026-12-19_13-05-31] [engine] [live] sessão encerrada: ok=true frames=595 duração=12031ms tamanho=0B erro=None
+[2026-12-19_13-05-31] [e2e-live-done] {"composeAvgMs":8.619999885559082,"durationMs":12031,"error":null,"frames":595,"kind":"live","lateTicks":0,"ok":true,"path":null,"reconnects":1,"size":0,"writeAvgMs":2.4,"writeMaxMs":318.94}
+[2026-12-19_13-05-31] [e2e-status] {"audio":{"desk":0,"master":0.07645220309495926,"mic":0.13525378704071045,"synthetic":true},"sessions":{},"slots":[]}
+[2026-12-19_13-05-31] [e2e-framestats] {"meta":0,"pulled":0,"delivered":0,"coalesced":0,"errors":0,"lastAt":0}
+[2026-12-19_13-05-31] [e2e-vu] {"raw":{"mic":0.13372738659381866,"desk":0,"master":0.07558940351009369},"levels":{"ch-mic":0.6249685560561521,"ch-desk":0,"ch-master":0.5487348782160674},"synthetic":true}
+[2026-12-19_13-05-31] [e2e-end] ok
