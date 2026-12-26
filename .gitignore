@@ -1,15 +1,12 @@
 # Build artifacts
-src-tauri/target/
-src-tauri/gen/
+/target/
 **/__pycache__/
 *.pyc
 *.pyo
-node_modules/
-dist/
 *.deb
 *.AppImage
 *.mp4
 *.webm
 *.mkv
 *.log
-!docs/evidencias/*.log
+.DS_Store

@@ -1,13 +1,13 @@
 <div align="center">
-  <img src="logo.svg" alt="Livecore Studio Logo" width="96" height="96" />
-  <h1>Livecore Studio V1.2.0</h1>
-  <p><strong>Estúdio Minimalista, Moderno e Edge-to-Edge de Transmissão e Produção ao Vivo</strong></p>
+  <img src="assets/logo.svg" alt="Livecore Studio Logo" width="96" height="96" />
+  <h1>Livecore Studio V1.5</h1>
+  <p><strong>Estúdio de gravação e transmissão ao vivo nativo em Rust + GTK4</strong></p>
   <p>
-    Motor nativo em <strong>Rust + FFmpeg</strong> &bull; interface <strong>Tauri 2 / WebKitGTK</strong> &bull;
-    Linux (<strong>.deb</strong>, Wayland GNOME via Portal + PipeWire e X11/XWayland)
+    Interface GTK4 nativa &bull; palco Cairo &bull; motor de áudio DSP em tempo real &bull;
+    captura XDG Portal/PipeWire ou X11/V4L2 &bull; gravação/live com FFmpeg, NVENC/VA-API e fallback x264
   </p>
   <p>
-    <a href="https://github.com/Solmus/livecore-studio/releases/tag/v1.2.0">Baixar o pacote .deb da versão 1.2.0</a>
+    <a href="https://github.com/Solmus/livecore-studio/releases/tag/v1.2.0">Versão anterior (V1.2.0 — Tauri)</a>
   </p>
 </div>
 
@@ -15,296 +15,277 @@
 
 ## 📋 Sobre o Projeto
 
-O **Livecore Studio** é um software completo de produção audiovisual e streaming ao vivo projetado
-com interface limpa, modular e responsiva (*edge-to-edge*). O foco do aplicativo é oferecer controle
-total sobre cenas, camadas, filtros em tempo real e mixagem de áudio com roteamento de efeitos,
-mantendo baixo consumo de recursos e alta fluidez em transmissões e gravações.
+O **Livecore Studio** é um estúdio de produção audiovisual para criadores de conteúdo, aulas online e
+transmissões ao vivo. A **V1.5** é uma reescrita completa da interface e do runtime em **Rust + GTK4
+nativo**: não há Electron, Chromium, Tauri nem WebView para desenhar a interface. O palco é desenhado
+com Cairo, os painéis/menus são widgets GTK4, o áudio roda numa engine DSP dedicada em tempo real e o
+motor de gravação/transmissão usa o **FFmpeg** instalado no sistema.
 
-A versão **V1.2.0** é a migração completa do runtime Electron/Chromium (≈ 2 GB de RAM) para uma
-arquitetura em duas camadas:
+Recursos principais:
 
-- **Interface leve**: a UI do Livecore roda em **Tauri 2 / WebKitGTK** (`ui/index.html` +
-  `ui/livecore-tauri-shim.js` + `ui/livecore-tauri-engine.js`).
-- **Motor nativo em Rust + FFmpeg**: captura (XDG Desktop Portal ScreenCast + PipeWire + GStreamer
-  para telas/janelas e V4L2 nativo para webcams), composição do quadro (`tiny-skia` + `fontdue`),
-  mixagem/DSP de áudio fora da WebView e saída **60 fps CFR** (H.264/HEVC + AAC 48 kHz estéreo) para
-  MP4 ou RTMP/RTMPS/SRT.
-
-O contrato `window.livecoreAPI` e os caminhos de configuração
-(`~/.config/livecore-studio/settings.json`) foram preservados.
-
----
-
-## ✨ Principais Novidades da V1.2.0
-
-### ⚙️ Arquitetura Tauri 2 + Rust/FFmpeg
-- **Sem Electron/Chromium**: a árvore de processos do app contém apenas o binário Rust, os processos
-  WebKitGTK, o auxiliar de captura quando aplicável e o `ffmpeg` durante gravação/transmissão.
-- **Memória**: pico medido de **449 MB em repouso** (janela aberta) e **1.011 MB gravando
-  1920×1080@60**, contra ≈ 2 GB do V1.1.
-- **Composição nativa** em Rust e codificação via FFmpeg do sistema, com relógio absoluto de 60 Hz
-  (sem *stutter* por acúmulo de atraso), pausa/retomada CFR e reconexão automática em lives.
-- **Binário único** com UI e auxiliar de captura embutidos (~10 MB), distribuído em `.deb`.
-
-### 🖥️ Captura GNOME/Wayland via XDG Desktop Portal + PipeWire
-- **Seletor nativo do GNOME** (`org.freedesktop.portal.ScreenCast`): captura direta da tela ou de
-  uma janela específica via PipeWire, sem recorte do monitor e sem miniaturas/prévias paralelas.
-- **Composição janela-alvo + webcam sobreposta** funciona mesmo com o Livecore em tela cheia; a
-  própria janela do Livecore é excluída das fontes e do stream.
-- **Livecore sempre visível**: a janela não se minimiza sozinha ao abrir o seletor nativo do GNOME;
-  o seletor abre na frente e, ao fechar, o foco volta para a janela principal. Os diálogos nativos
-  do app (pastas e presets) abrem anexados à janela principal.
-- **Sessão persistente**: o `restore_token` é salvo em
-  `~/.config/livecore-studio/portal-screencast.json` (modo `0600`) e reutilizado quando disponível.
-- **Fallback legado** para Mutter ScreenCast/X11 com `LIVECORE_CAPTURE_PORTAL=0`.
-- **Captura com baixo custo**: `FpsThrottle` antes da conversão, `videorate` antes do
-  `videoconvert`/`videoscale` e `pipewiresrc always-copy=false`.
-
-### ⚡ Codificação com Aceleração por Hardware (NVENC / VA-API)
-- **Detecção e teste automáticos**: o motor lista os encoders do FFmpeg e testa o candidato de
-  hardware (NVENC ou VA-API) com um clipe curto antes de usar, com cache do resultado.
-- **Cadeia de fallback**: `NVENC → VA-API → libx264` (ou conforme a preferência), incluindo fallback
-  em tempo real para `libx264` se o encoder de hardware falhar no início da sessão.
-- **Gravação**: com NVENC grava em **HEVC/H.265** (`hevc_nvenc`, tag `hvc1`) ou H.264 conforme o
-  codec escolhido; com VA-API usa `h264_vaapi`/`hevc_vaapi`; em CPU, `libx264`.
-- **Transmissão**: H.264 para compatibilidade com servidores RTMP/RTMPS/SRT.
-- **Variáveis de ambiente**: `LIVECORE_HW_ENCODER` (`0`/`x264` força CPU, `nvenc`/`vaapi` força
-  preferência), `LIVECORE_VAAPI_DEVICE`, `LIVECORE_PRESET`, `LIVECORE_RECORD_PRESET`.
-- NVENC validado em NVIDIA RTX 5060; o caminho VA-API depende de GPU/driver compatíveis e cai para
-  `libx264` automaticamente quando indisponível.
-
-### 🎛️ Modo Ocioso e Desempenho em Jogos
-- **Sem foco/minimizado e sem sessão**, o pipeline do portal é **suspenso de verdade** (destruído,
-  mantendo a sessão/restore token): o Mutter para de compor/copiar quadros e o jogo não disputa mais
-  GPU com o ScreenCast. Ao voltar o foco ou iniciar gravação/transmissão, o pipeline é recriado no
-  mesmo node/sessão, sem reabrir o seletor.
-- **A captura segue a demanda**: FPS da sessão (30/60) comando a taxa do auxiliar/portal; ocioso em
-  foco = 10 fps sem decodificar RGBA; sem foco/minimizado = suspenso (ou 1–3 fps no caminho legado).
-- **Auxiliar com `nice 10`** por padrão, prioridade menor que jogo/encoder.
-- **Medições no CS2 (RTX 5060, captura 1080p)**: baseline ~297 fps; gravando em 30 fps/720p/NVENC p1
-  ~242 fps de mediana (~289 fps depois). Com composição direta em 1280×720: `composeAvgMs` caiu de
-  12,1 para 5,9 ms e `writeAvgMs` de 4,1 para 1,25 ms.
-- **WebKit ocioso**: remoção de transições contínuas no VU, atualização escalonada por foco e
-  renderer SHM por padrão (`WEBKIT_DISABLE_DMABUF_RENDERER=1`) para evitar janela preta em drivers
-  NVIDIA.
-
-### 🎬 Configuração de Gravação
-- **Acesso**: menu superior **Gravação** (Iniciar / Pausar ou Retomar / Parar / Configurar… / Abrir
-  local de gravação) ou clique direito no botão **Gravar** / **Parar**.
-- **Modal “Configurar Gravação”** com o tema da UI, tooltips imediatos e campos `slider` +
-  numérico sincronizados:
-  - **Perfis rápidos**: Desempenho (30 fps / 720p / NVENC p1 / qualidade 23), Equilibrado
-    (60 fps / nativo / p4 / q22) e Qualidade (60 fps / nativo / p6 / q18).
-  - **FPS**: 10–60.
-  - **Resolução de saída**: `Nativa` (1080p, resolução da cena), `1920×1080`, `1280×720`,
-    `854×480` e `640×360`. Opções menores **compõem direto na resolução final**, sem compor em
-    1080p e escalar no FFmpeg. *(2K/4K ficam para uma próxima etapa.)*
-  - **Codificador**: automático, NVENC, VA-API ou x264; **codec**: HEVC ou H.264;
-    **preset**: NVENC `p1`–`p7` ou x264 `ultrafast`–`veryslow`.
-  - **Qualidade (CRF/CQ)**: 0–51; **GOP**: 1–10 s; **áudio AAC**: 64–320 kbps.
-  - **Pasta de saída** com o botão **Escolher…** (diálogo nativo do Tauri).
-- **Persistência**: preferências salvas em `settings.json` (`recordSettings`, `recordingsDir`).
-- **Pausa/retomada**: mantém o arquivo CFR com quadro congelado e silêncio; o MP4 continua válido.
-
-### 🔍 Zoom e Navegação da Área Live
-- **Roda do mouse** sobre a área live: zoom **ancorado no ponteiro** (o ponto apontado permanece sob
-  o cursor).
-- **`+` / `-`**: aumentam/diminuem o zoom usando a posição do ponteiro (ou o centro da área visível).
-- **`Shift + scroll` / `Ctrl + Shift + scroll`**: deslocam horizontalmente a área live com as
-  ferramentas, alcançando objetos nos cantos mesmo com a cena ampliada.
-- **`Ctrl + scroll`**: rolagem vertical.
-- **`Ctrl + 0`** (ou clicar no indicador de zoom): **Auto-Fit** enquadrando a área útil entre painéis
-  e mixer, centralizada e sem barras de rolagem.
-
-### 🎨 Melhorias de Interface
-- **Mixer**: menus de contexto (botão direito) em `Som`, `Monitorar`, `Estéreo`, `Roteadores`, `FX` e
-  chips; zoom por scroll que recolhe FX/roteadores antes de limitar a retração; canais com largura
-  ajustável (`Shift + scroll`).
-- **Camadas**: soltar acima da primeira ou abaixo da última posição; criação de pastas por
-  proximidade; renomear com `F2` (camadas, pastas, canais e cenas); excluir com `DEL` e exclusão
-  permanente com `Shift + DEL` (sem desfazer).
-- **Texto**: editor completo (fonte, tamanho, negrito/itálico, cor, alinhamento, caixa
-  alta/baixa, contorno, sombra e brilho) com painel flutuante/redimensionável e renderização
-  estilizada no compositor Rust.
-- **Tema claro**: semáforo de qualidade/bitrate com contraste corrigido, sem brilhos no texto.
-- **Bordas/corte/máscaras**: recorte não destrutivo com `ALT` (ou `ALT + Ctrl` simétrico), máscaras
-  (círculo, triângulo, estrela), molduras e zoom proporcional preservando a proporção do corte.
+- **Cenas e camadas**: múltiplas cenas em abas, modelos Horizontal (16:9) e Vertical (9:16), camadas
+  de Câmera, Texto, Imagem, Vídeo, Áudio, Janela, Slides e genéricas; arrastar, redimensionar,
+  seleção múltipla, *snap* magnético, recorte não destrutivo (`Alt` + arrastar), máscaras, molduras,
+  zoom/pan no palco, desfazer/refazer e autosave da cena.
+- **Captura ao vivo**: XDG Desktop Portal ScreenCast + PipeWire + GStreamer (auxiliar Python
+  embutido no binário) com fallback para o ScreenCast do Mutter/X11; câmeras V4L2 (inclusive câmeras
+  virtuais como o **Camcore Virtual Cam**), com reconexão automática quando o dispositivo reaparece;
+  miniaturas ao vivo dos monitores/janelas no seletor quando o portal não está ativo.
+- **Motor de áudio real**: canais `Mic/Aux`, `Desktop` e `Master`; efeitos **Ganho de Entrada**,
+  **Redução de Ruído** (HPF + LPF + gate), **Equalizador de 8 bandas**, **Compressor**, **Chorus**,
+  **Reverb** e **Plate** (rede FDN procedural) e **Limiter de Segurança** no Master; parâmetros por
+  átomos sem *locks*/alocações no callback, suavização de ~15 ms, bypass com crossfade, A/B, reset,
+  medidores VU e *gain reduction*.
+- **Mixer**: faders e Mudo/Monitorar por canal, mono/estéreo, roteamento de efeitos, saída de
+  monitoramento local; os faders/mudo do Mixer controlam em tempo real o volume enviado à gravação e
+  à live via streams Pulse/PipeWire nomeados.
+- **Filtros de vídeo**: janela única de FX com abas para LUT, Chroma Key, Color Key, SDR→HDR,
+  Correção de Cor, Nitidez e Remoção de Ruído, com A/B, Reset, Ativar/Bypass e parâmetros persistidos
+  por camada.
+- **Gravação e transmissão**: compostas a partir da **cena renderizada pelo Livecore** (janela
+  capturada + câmera + textos + camadas), com áudio do sistema + microfone misturados e alinhados;
+  MP4 fragmentado (HEVC/H.264 + AAC 48 kHz), RTMP/RTMPS (FLV) e SRT (MPEG-TS), reconexão automática,
+  pausa/retomada, fallback de encoder (NVENC → VA-API → libx264), perfis rápidos e modais de
+  configuração de captura, áudio, live e gravação.
+- **Interface**: temas Claro/Escuro (`Alt+Ç`), 7 cores de destaque, 3 fontes, escala da interface,
+  modos de exibição (ícones + textos / somente ícones / somente textos), layout de painéis
+  retráteis/flutuantes, janela inicial “Nova Sessão”, chat da live, janela “Sobre” lendo este README,
+  menu Ajuda com Discord/YouTube/Contribuir/Reportar/Atualizar e atalhos de teclado.
 
 ---
 
-## 🛠️ Ferramentas e Recursos
+## 🧠 Economia de RAM — pausa temporária do Rygel (DLNA/UPnP do GNOME)
 
-No painel esquerdo (**Ferramentas**) você pode adicionar e configurar camadas de **Vídeo**, **Áudio**
-(inclui geração de forma de onda para `.mp3`/`.wav`), **Cam** (webcams V4L2, câmeras virtuais como
-o **Camcore Client**, IP Cam HTTP/RTSP), **Imagem**, **Janela**, **Texto** e **Slides** (PDF, PNG,
-JPG, GIF, SVG) e **Fundo** (sólido, degradê, chroma key).
+> **Esta é uma otimização de MEMÓRIA (RAM), não de energia.** Ela existe para impedir que o servidor
+> de mídia **Rygel** consuma vários GB enquanto o Livecore está aberto e o *OOM killer* do Linux
+> encerre o jogo ou a própria sessão durante uma gravação/transmissão.
 
-- **Cenas e Templates**: múltiplas cenas em abas com reordenação por arrastar e soltar, cores
-  identificadoras, duplicação e configurações por cena; templates Horizontal (1920×1080) e Vertical
-  (1080×1920).
-- **Palco interativo**: seleção múltipla em caixa (*marquee*), guias magnéticas (*snap*), máscara de
-  área excedente, ajuste fino por setas e desfazer/refazer (`Ctrl+Z` / `Ctrl+Shift+Z`).
-- **Filtros**: LUT, Chroma Key, Color Key, SDR→HDR, correção de cor, nitidez e remoção de ruído
-  (acessíveis pelo menu **Filtros** ou duplo clique/clique direito na camada).
-- **Mixer de áudio**: canais independentes com faders coloridos, medidores VU, Mudo,
-  Monitoramento local (saída padrão ou sink PulseAudio/PipeWire), Mono/Estéreo, dispositivos de
-  entrada/saída e roteamento de efeitos na interface.
-- **Transmissão**: RTMP/RTMPS, SRT, WebRTC e HLS com perfis para YouTube, TikTok, Restream,
-  Meta/Instagram, Facebook, Discord e RTMP personalizado; semáforo de bitrate; chat flutuante;
-  reconexão automática.
-- **Interface customizável**: temas Claro/Escuro (`Alt+Ç`), escala de 100% a 200% (`Alt+J`), modos
-  Ícones+Textos / Apenas Ícones (`Alt+I`) / Textos, painéis retráteis, ocultáveis ou flutuantes e
-  layout padrão (`Alt+E`).
-- **Espiar Live (`Ctrl+E`)**: janela limpa de prévia sem bordas/controles.
+### Por que o Rygel é afetado
+
+O **Rygel** é o servidor DLNA/UPnP do GNOME. Ele é ativado sob demanda via D-Bus e, em máquinas com
+muitos arquivos/discos montados, pode indexar bibliotecas inteiras, abrir dezenas de processos
+`mx-extract` e ocupar **vários GB de RAM**. Como o Livecore também precisa de memória para o palco,
+a captura, o `ffmpeg` e os buffers de vídeo/áudio, em um jogo pesado essa soma pode levar o sistema
+ao **OOM killer** — que mata o jogo em primeiro plano.
+
+### O que o Livecore faz (implementado em `src/sysopt.rs`)
+
+Enquanto o Livecore está aberto, e novamente antes de iniciar uma gravação ou live:
+
+1. Aplica uma **máscara temporária de runtime** no serviço de usuário:
+   `systemctl --user mask --runtime rygel.service` (fica em `/run/user/<uid>/...`). Isso impede que
+   o D-Bus ou o `Restart=` do systemd reativem o Rygel durante a sessão.
+2. Pede a paragem limpa com `systemctl --user stop --no-block rygel.service`.
+3. Aguarda até **2 s** para o Rygel sair sozinho. Se continuar ativo (por exemplo, preso a indexar),
+   envia **SIGKILL ao cgroup do serviço** (`systemctl --user kill --signal=SIGKILL --kill-whom=all`),
+   espera o cgroup esvaziar (até 1,5 s) e conclui a paragem — sem aguardar os 90 s padrão do
+   `TimeoutStopUSec`.
+4. Ao **fechar o Livecore** (fechar a janela ou `connect_shutdown`), remove a máscara de runtime e
+   reinicia o serviço **somente se ele estava ativo antes**. A operação é assíncrona e não bloqueia
+   o fecho da interface.
+
+### Garantias e reversibilidade
+
+- **Sem `sudo` e sem alterações permanentes**: a máscara é `--runtime`; mesmo que o Livecore seja
+  encerrado abruptamente (crash/`SIGKILL`), ela desaparece no logout/reboot e o Rygel volta ao
+  estado normal.
+- **Opt-out**: defina `LIVECORE_KEEP_RYGEL=1` no ambiente para desativar completamente essa pausa
+  automática (o Livecore não toca no Rygel).
+- **Escopo mínimo**: afeta apenas a unidade de usuário `rygel.service`. Não altera o Livecore, o
+  GNOME Shell, o systemd do sistema nem outros aplicativos; se você não compartilha mídia por
+  DLNA/UPnP para TV/console, nada depende do Rygel.
+- **Diagnóstico**: falhas ao consultar o `systemctl --user` são silenciosas (em ambientes sem systemd
+  de usuário a otimização simplesmente não se aplica).
+
+### Proteção adicional contra falta de memória (`src/engine.rs`)
+
+Antes de iniciar gravação ou transmissão, o motor lê `MemAvailable` de `/proc/meminfo` e recusa o
+arranque se houver **menos de 2048 MB disponíveis**, exibindo um aviso em PT/EN que orienta fechar
+aplicativos pesados (navegador, servidor de mídia/DLNA como o Rygel, vídeo em segundo plano). Isso
+evita iniciar uma sessão que provavelmente terminaria com o jogo encerrado pelo OOM killer.
+
+### Outras economias de recursos já presentes na V1.5
+
+- **Captura sob demanda**: com a janela em foco e sem sessão ativa, a captura cai para uma taxa
+  reduzida sem decodificar RGBA; sem foco ou minimizada, o pipeline do Portal é **suspenso**
+  (mantendo a sessão/restore token) e retomado ao voltar o foco ou iniciar gravação/live.
+- **Auxiliar de captura** com `nice 10` por padrão (`LIVECORE_HELPER_NICE` ajusta; `0` desliga) e
+  `FpsThrottle` antes da conversão/compressão, com `always-copy=false` no `pipewiresrc`.
+- **Prévia do palco** configurável de 360p a 2K (padrão 720p), afetando apenas o canvas da UI e não
+  a resolução de composição/gravação.
+- **Renderização 1080p60 fora da thread GTK**, com renderizador partilhado por tamanho/FPS e buffers
+  reciclados entre gravação e live simultâneas.
 
 ---
 
-## ⌨️ Atalhos de Teclado Principais
+## 🗂️ Estrutura do repositório
 
-| Atalho | Ação |
-| :--- | :--- |
-| `Ctrl + Z` / `Ctrl + Shift + Z` | Desfazer / Refazer |
-| `Ctrl + E` | Abrir / Fechar janela **Espiar Live** |
-| `Ctrl + 0` | Enquadrar a área live automaticamente (*Auto-Fit*) |
-| Roda do mouse sobre a área live | Zoom ancorado no ponteiro |
-| `+` / `-` | Aumentar / Diminuir zoom (no ponteiro ou centro) |
-| `Shift + scroll` / `Ctrl + Shift + scroll` | Deslocar horizontalmente a área live |
-| `Ctrl + scroll` | Rolar verticalmente a área live |
-| `F2` | Renomear camada, pasta, canal da mixer ou cena sob o ponteiro |
-| `DEL` / `Shift + DEL` | Excluir (com confirmação) / Excluir permanentemente |
-| `ESC` | Fechar janela Espiar ou cancelar modal ativo |
-| `Setas` / `Shift + Setas` | Mover camada selecionada pixel a pixel (ou passo acelerado) |
-| `[` / `]` (`Shift +` topo/base) | Reordenar camada selecionada |
-| `ALT` + arrastar bordas | Modo corte não destrutivo (`ALT + CTRL` espelhado) |
-| `ALT + F` / `ALT + Y` / `ALT + M` | Retrair / Expandir Ferramentas, Camadas ou Mixer |
-| `ALT + E` | Resetar layout padrão dos painéis |
-| `ALT + Ç` | Alternar Tema Claro / Escuro |
-| `ALT + J` | Ajuste de escala da interface e textos |
-| `ALT + I` / `ALT + U` | Modo de exibição / ícones vazados ou preenchidos |
-| `ALT + 1..5` | Alternar rapidamente entre as Cenas 1 a 5 |
-
----
-
-## 💾 Instalação (Linux — pacote .deb)
-
-Baixe o pacote e o checksum na página de releases:
-[github.com/Solmus/livecore-studio/releases/tag/v1.2.0](https://github.com/Solmus/livecore-studio/releases/tag/v1.2.0)
-
-```bash
-# Ubuntu/Debian/Linux Mint (instala dependências automaticamente)
-sudo apt install ./livecore-studio_1.2.0_amd64.deb
-
-# ou
-sudo dpkg -i livecore-studio_1.2.0_amd64.deb
-sudo apt -f install
-
-# conferir integridade (opcional)
-sha256sum -c livecore-studio_1.2.0_amd64.deb.sha256
+```
+.
+├── Cargo.toml / Cargo.lock   Dependências Rust (gtk4 0.9, serde_json 1) e build release com LTO/strip
+├── src/
+│   ├── main.rs               Aplicação GTK4: janela, palco Cairo, cenas, camadas, menus, mixer, atalhos
+│   ├── audio.rs              Engine DSP em tempo real (canais, 8 efeitos, FDN, limiter, backend Pulse)
+│   ├── audio_ui.rs           Janela “Configuração de Áudio” (Dispositivos/MIDI/Drivers/FX)
+│   ├── fx_ui.rs              Janela única de efeitos (filtros) de vídeo
+│   ├── capture.rs            Hub de captura, protocolo do auxiliar, decoder JPEG, diálogos de fontes
+│   ├── engine.rs             Motor de gravação/live: composição da cena, FFmpeg, encoders e reconexão
+│   ├── sysopt.rs             Otimização de RAM: pausa/restauro temporário do Rygel (systemd --user)
+│   └── style.css             Tema escuro/claro e componentes da interface
+├── sidecar/capture-helper.py Auxiliar Python (XDG Portal ScreenCast + PipeWire + GStreamer/V4L2)
+├── assets/                   Logos e ícones PNG/SVG embutidos no binário
+├── index.html                Referência visual do protótipo (não é usada em runtime; não alterar)
+├── TUTORIAL-IMPLEMENTACAO-IA.md  Guia técnico detalhado e registo de passos
+├── PROXIMOS-PASSOS.md        Plano/roadmap (histórico e próximos itens)
+└── docs/                     Documentos de referência e especificações de áudio
 ```
 
-Depois abra **Livecore Studio** pelo menu de aplicativos ou execute `livecore-studio` no terminal.
-O binário define `WEBKIT_DISABLE_DMABUF_RENDERER=1` e `GDK_BACKEND=x11` por padrão (backend validado);
-ambas as variáveis podem ser sobrescritas antes de abrir.
-
-**Requisitos de runtime** (o `.deb` já declara as dependências): FFmpeg, Python 3 + PyGObject,
-GStreamer 1.x (`pipewiresrc`, `videoconvert`, `videoscale`, `videorate`, `capsfilter`, `jpegenc`,
-`appsink`), `xdg-desktop-portal` + `xdg-desktop-portal-gnome`, PipeWire/WirePlumber, `parec`/`pacat`
-(`pulseaudio-utils`) e WebKitGTK 4.1 + GTK3. A aceleração por hardware é opcional.
-
 ---
 
-## 🔧 Compilar do Código-Fonte
+## 💻 Requisitos e instalação
 
-Requisitos de compilação: Rust stable (edition 2021), WebKitGTK 4.1 + GTK3 de desenvolvimento e os
-pacotes de runtime acima.
+### Desenvolvimento (Ubuntu/Debian e derivados)
 
 ```bash
-# Dependências de compilação em Ubuntu/Debian
-sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev libgtk-3-dev \
-  libsoup-3.0-dev librsvg2-dev ffmpeg
-
-cd src-tauri
-cargo build --release          # gera target/release/livecore-studio (~10 MB)
-cargo test --lib --release     # testes unitários e de fumaça do encoder
+sudo apt install build-essential pkg-config libgtk-4-dev
+# Rust stable (https://rustup.rs) — edition 2021
+cargo build --release --offline    # target/release/livecore-studio
+cargo test --release --offline     # suíte de testes (74 testes)
 ./target/release/livecore-studio
 ```
 
-Sem `sudo` para instalar o Rust: `scripts/setup-local-build-env.sh` instala o Rust em `~/.cargo` e
-um sysroot de desenvolvimento em `~/.local/share/livecore-build/sysroot`; depois use
-`source ~/.local/bin/livecore-build-env` antes do `cargo`.
+### Runtime
 
-O pacote `.deb` pode ser montado com `dpkg-deb` a partir do binário release (ícones, `.desktop`,
-`README` e `LICENSE` em `/usr/share/`).
+- **FFmpeg/ffprobe** no `PATH` (gravação MP4, RTMP/RTMPS/SRT, NVENC/VA-API/x264).
+- **GTK4** (já usado pela interface).
+- **Python 3 + PyGObject (`gi`)** e **GStreamer 1.x** com os elementos `pipewiresrc`,
+  `videoconvert`, `videoscale`, `videorate`, `capsfilter`, `jpegenc`, `appsink` e `v4l2src`.
+- **xdg-desktop-portal** + **xdg-desktop-portal-gnome** para captura no GNOME/Wayland via Portal;
+  sem o portal, o auxiliar usa o ScreenCast do Mutter/X11.
+- **PulseAudio/PipeWire**: `parec`, `pacat` e `pactl` (`pulseaudio-utils` / `pipewire-pulse`).
+- **v4l2-ctl** (`v4l-utils`) para câmeras V4L2 e deteção de câmeras virtuais.
+- **xdg-open** para links externos (Ajuda, pastas).
+
+### Execução
+
+```bash
+cargo run --release
+# ou
+./target/release/livecore-studio
+```
+
+A persistência fica em `~/.config/livecore-studio/` (ou `$XDG_CONFIG_HOME/livecore-studio/`):
+`settings.json` (preferências, `0600`, diretório `0700`), `scene.json` (autosave da cena) e
+`capture-helper.py` (auxiliar materializado a partir do binário). Chaves desconhecidas no JSON são
+preservadas.
 
 ---
 
-## ⚙️ Variáveis de Ambiente
+## 🧪 Testes e verificação
+
+```bash
+cargo build --release --offline
+cargo test --release --offline       # 74 testes; 0 warnings no build release
+```
+
+Smoke headless (a aplicação GTK inicia e sai pelo timeout sem erros no stderr):
+
+```bash
+d=$(mktemp -d /tmp/lc-smoke.XXXXXX)
+timeout 4s env -u DBUS_SESSION_BUS_ADDRESS XDG_CONFIG_HOME="$d" \
+  GSK_RENDERER=cairo GSETTINGS_BACKEND=memory \
+  ./target/release/livecore-studio >/tmp/lc.out 2>/tmp/lc.err
+echo "exit=$? stderr=$(wc -c </tmp/lc.err)"
+rm -rf "$d"
+```
+
+Os testes cobrem, entre outros: persistência com preservação de chaves e permissões; engine DSP
+(filtros, bypass, limiter, medidores, ring buffer); normalização de `settings.json`; composição da
+cena e argumentos do FFmpeg; áudio microfone + desktop; sincronização A/V; reconexão; snapshot de
+camadas/filtros; deteção de máscara runtime do Rygel; leitura de `MemAvailable`; seleção de backend
+de captura; perfis de captura; menus e atalhos.
+
+---
+
+## ⚙️ Variáveis de ambiente
 
 | Variável | Efeito |
 |---|---|
-| `LIVECORE_HW_ENCODER` | `0/off/x264/software/cpu` força `libx264`; `nvenc` tenta NVENC; `vaapi` tenta VA-API; vazio = NVENC → VA-API → `libx264` |
-| `LIVECORE_VAAPI_DEVICE` | dispositivo VA-API (padrão: primeiro `/dev/dri/renderD*`) |
-| `LIVECORE_PRESET` | preset x264 ao vivo (padrão `veryfast`) |
-| `LIVECORE_RECORD_PRESET` | preset x264 em gravação (padrão `veryfast`) |
-| `LIVECORE_CAPTURE_PORTAL` | `0/off/false/no/legacy` desliga o XDG Portal e usa o ScreenCast do Mutter/X11 |
-| `LIVECORE_HELPER_NICE` | prioridade (`nice`) do auxiliar de captura (padrão `10`; `0` desliga) |
-| `LIVECORE_LOG` | arquivo de log de diagnóstico (padrão `~/.local/state/livecore-studio/livecore.log`) |
-| `LIVECORE_UI_PREVIEW_FPS` | taxa do preview da captura na UI (padrão `12`) |
-| `GDK_BACKEND` / `WEBKIT_DISABLE_DMABUF_RENDERER` | sobrescrevem os padrões `x11` e `1` definidos pelo binário |
+| `LIVECORE_KEEP_RYGEL` | Se definida (ex.: `1`), **não** pausa o Rygel para economizar RAM |
+| `LIVECORE_HELPER_NICE` | Prioridade `nice` do auxiliar de captura (padrão `10`; `0` desliga) |
+| `LIVECORE_HW_ENCODER` | `0`/`off`/`x264` força CPU; `nvenc`/`vaapi` preferem hardware; vazio = NVENC → VA-API → x264 |
+| `LIVECORE_GPU` | `1`/`on`/`true`/`gpu`/`nvenc` habilita caminho GPU zero-copy opt-in no auxiliar |
+| `LIVECORE_CAPTURE_PORTAL` | `0`/`off`/`false`/`no`/`legacy` desliga o XDG Portal e usa o ScreenCast legado |
+| `LIVECORE_CAPTURE_HELPER` | Caminho para um `capture-helper.py` externo em vez do embutido |
+| `LIVECORE_PYTHON` | Interpretador Python usado pelo auxiliar (padrão `python3`) |
+| `LIVECORE_CAPTURE_DEBUG` | `1` ativa logs de diagnóstico do auxiliar de captura |
+| `LIVECORE_X11_CAPTURE_FPS` | Taxa de captura no caminho X11/x11grab |
+| `LIVECORE_X11_WINDOW_CAPTURE` | Modo de captura de janela no caminho X11 (`auto` etc.) |
+| `LIVECORE_TEST_SOURCE` | Ativa o modo de fonte de teste do motor (uso em desenvolvimento/E2E) |
+| `GSK_RENDERER` | Renderizador GTK (ex.: `cairo` para smoke/ambiente sem GPU) |
+| `XDG_CONFIG_HOME` | Base alternativa para `settings.json`, `scene.json` e auxiliar materializado |
 
 ---
 
-## 🩺 Solução de Problemas
+## ⌨️ Atalhos principais
 
-- **Confirmar o encoder em uso**: o log de diagnóstico mostra o comando FFmpeg iniciado
-  (`-c:v h264_nvenc`, `hevc_nvenc`, `h264_vaapi` ou `libx264`) e avisos
-  `[ffmpeg] <encoder> (<modo>) indisponível: <motivo>` quando um encoder de hardware é descartado
-  no teste.
-- **Forçar CPU**: `LIVECORE_HW_ENCODER=0 livecore-studio`.
-- **Testar encoder específico**: `LIVECORE_HW_ENCODER=nvenc` ou `LIVECORE_HW_ENCODER=vaapi`
-  (sempre com fallback para `libx264`).
-- **Verificar suporte do FFmpeg**: `ffmpeg -hide_banner -encoders | grep -E "nvenc|vaapi"`;
-  **VA-API**: `ls -l /dev/dri/renderD*` e `vainfo`; **NVENC**: driver NVIDIA proprietário atualizado
-  (`nvidia-smi`).
-- **Janela preta no WebKitGTK com NVIDIA**: o binário já define `WEBKIT_DISABLE_DMABUF_RENDERER=1`
-  por padrão; não sobrescreva com `0` se ocorrer tela preta ao maximizar/redimensionar.
-- **Jogo congela na captura (webcam continua normal)**: o auxiliar usa `RecordArea` (com fallback
-  para `RecordMonitor`) para evitar a perda de quadros do Mutter quando uma janela XWayland em tela
-  cheia entra em *direct scanout*. Se o fallback for usado, prefira o jogo em janela sem borda.
-- **Sessão encerrada / tela preta no GNOME**: a extensão **Blur my Shell** v80 tem vazamento de
-  memória/VRAM do `gnome-shell` durante screencast no GNOME 50 + NVIDIA. O motor monitora o RSS do
-  `gnome-shell` e encerra a sessão de forma limpa antes de o sistema derrubar a área de trabalho;
-  desative ou atualize a extensão antes de transmitir.
-- **H.265 não reproduz em players antigos**: a gravação usa tag `hvc1` para compatibilidade; se
-  necessário, selecione codec H.264 no modal **Configurar Gravação**.
-- **Seletor do GNOME não aparece**: verifique se `xdg-desktop-portal` e `xdg-desktop-portal-gnome`
-  estão instalados e ativos; para testar o caminho legado use `LIVECORE_CAPTURE_PORTAL=0`.
+| Atalho | Ação |
+|---|---|
+| `Ctrl+Z` / `Ctrl+Shift+Z` / `Ctrl+Y` | Desfazer / Refazer |
+| `F2` | Editar texto no palco ou renomear camada/pasta/canal/cena |
+| `Delete` / `Shift+Delete` | Excluir com confirmação / exclusão permanente (sem histórico) |
+| `Setas` / `Shift+Setas` | Mover camada selecionada (1 px / passo maior) |
+| `[` / `]` (`Shift` = topo/base) | Reordenar camada selecionada |
+| `Alt` + arrastar bordas | Recorte não destrutivo (`Alt+Ctrl` espelhado) |
+| `+` / `-` / `Ctrl+0` | Zoom no palco / enquadrar (Auto-Fit) |
+| Roda / `Ctrl`+roda / `Shift`+roda | Zoom ancorado no ponteiro / rolar vertical / horizontal |
+| Botão do meio (ou barras) | Deslocar o palco |
+| `Alt+F` / `Alt+Y` / `Alt+M` | Exibir/ocultar Ferramentas / Camadas / Mixer |
+| `Alt+E` | Restaurar layout padrão (painéis + zoom 100%) |
+| `Alt+Ç` | Alternar tema Claro/Escuro |
+| `Alt+J` / `Alt+K` / `Alt+L` / `Alt+H` | Abrir Configurações (escala / cor de destaque / fonte / idioma) |
+| `Alt+I` | Alternar modo de exibição (ícones + textos → somente ícones → somente textos) |
+| `Alt+U` | Abrir Configurações no estilo de ícones (vazado/preenchido) |
+| `Alt+1`..`Alt+5` | Ativar cenas 1 a 5 |
+| `ESC` | Cancelar edição/seleção ou fechar diálogo modal ativo |
+
+Os atalhos de menu (Live, Captura, Áudio, Configurações etc.) seguem os rótulos exibidos pela
+própria interface e ficam suspensos enquanto o foco está num campo de texto (exceto `ESC`).
 
 ---
 
-## 📌 Limitações Conhecidas (V1.2.0)
+## 🔧 Limitações conhecidas (V1.5)
 
-- **Resolução de captura limitada a 1920×1080**: as opções de gravação menores compõem direto na
-  resolução escolhida; **2K/4K ficam para uma próxima etapa**.
-- **Processamento de efeitos/plugins de áudio**: a interface do mixer/editor de FX está presente,
-  mas o processamento dos módulos de FX ainda não foi implementado no motor nativo.
-- **Captura de tela** usa o auxiliar Python (`sidecar/capture-helper.py`) embutido; a
-  reimplementação 100% nativa em Rust (Portal/PipeWire) está prevista para a fase 2.
-- **Decodificação nativa de vídeo** para itens de mídia na cena e a janela externa de
-  prévia/projeção (`peek_open`) ainda não foram implementadas.
-- **Webcam V4L2** foi validada com a câmera virtual Camcore (`YU12`); a validação com webcam física
-  depende do dispositivo/driver.
-- **VA-API** depende de GPU/driver compatíveis; em máquinas sem suporte o app cai para NVENC ou
+- A captura de tela/janela ainda usa o auxiliar Python (`sidecar/capture-helper.py`), embutido no
+  binário; uma reimplementação 100% nativa em Rust está prevista para uma fase futura.
+- O caminho GPU zero-copy do auxiliar é opt-in (`LIVECORE_GPU=1`) e experimental; o padrão validado
+  é composição em CPU + NVENC/VA-API (com fallback para `libx264`).
+- As resoluções de saída de gravação disponíveis vão até 1080p; a prévia do palco vai até 2K.
+- `WebRTC/WHIP` não é suportado pelo motor atual (use RTMP/RTMPS ou SRT).
+- A aceleração VA-API depende de GPU/driver compatíveis; sem suporte o encoder cai para NVENC ou
   `libx264`.
+- A janela de projeção externa (`preview.html`) e a decodificação nativa de vídeo para itens de mídia
+  continuam como itens de fase 2.
 
-Documentação técnica completa: [`docs/MIGRACAO-TAURI-RUST.md`](docs/MIGRACAO-TAURI-RUST.md),
-[`docs/RELATORIO-FINAL.md`](docs/RELATORIO-FINAL.md) e [`docs/evidencias/`](docs/evidencias).
+---
+
+## 📚 Documentação
+
+- [`TUTORIAL-IMPLEMENTACAO-IA.md`](TUTORIAL-IMPLEMENTACAO-IA.md) — arquitetura, padrões GTK4,
+  decisões técnicas e registo de todas as etapas implementadas.
+- [`PROXIMOS-PASSOS.md`](PROXIMOS-PASSOS.md) — roadmap e critérios de aceite de itens futuros.
+- [`docs/README-V1.2-REF.md`](docs/README-V1.2-REF.md) — referência técnica da V1.2 (Tauri), mantida
+  para consulta de medições e decisões anteriores (a V1.2 está preservada na tag `v1.2.0`).
+- [`docs/IMPLEMENTAR-AUDIO.md`](docs/IMPLEMENTAR-AUDIO.md) e
+  [`docs/CONFIGURACAO-AUDIO.md`](docs/CONFIGURACAO-AUDIO.md) — especificações da engine de áudio e
+  da janela de configuração de áudio.
 
 ---
 
 ## 🔗 Links e Comunidade
 
 * **Repositório Oficial & Atualizações:** [github.com/Solmus/livecore-studio](https://github.com/Solmus/livecore-studio)
+* **Versão anterior (V1.2.0 — Tauri):** [tag v1.2.0](https://github.com/Solmus/livecore-studio/releases/tag/v1.2.0)
 * **Camcore Suite (Suporte avançado a IP Cam e Câmeras Virtuais):** [github.com/Solmus/Camcore-Suite](https://github.com/Solmus/Camcore-Suite)
 * **Comunidade no Discord:** [Entrar no Discord](https://discord.gg/yp6xeVXNv)
 * **Canal no YouTube:** [@unityimport](https://www.youtube.com/@unityimport?sub_confirmation=1)

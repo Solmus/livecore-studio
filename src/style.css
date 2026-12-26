@@ -1,0 +1,403 @@
+window, popover > contents { background: @bg; color: @fg; }
+.bar, .panel { background: @bg; border: 1px solid @line; }
+.bar { padding: 4px 8px; }
+.panel { padding: 8px; }
+.title { font-weight: 800; }
+.dim { color: @dim; font-size: 0.85em; }
+
+/* Botões do app: cinza quase branco no tema claro / cinza escuro no escuro.
+   Escopados em .lc-root para não afetar os botões da decoração da janela
+   (minimizar/maximizar/fechar), que continuam com o tema do sistema. */
+.lc-root button, .lc-root dropdown > button, .lc-root menubutton > button, .lc-root togglebutton,
+.lc-root button.text-button, .lc-root dropdown > button.text-button,
+.lc-root menubutton > button.text-button {
+    background-color: @elev;
+    background-image: none;
+    color: @fg;
+    border: 1px solid @line;
+    border-radius: 6px;
+    box-shadow: none;
+    text-shadow: none;
+    min-height: 16px;
+    padding: 1px 8px;
+}
+.lc-root button:hover, .lc-root dropdown > button:hover, .lc-root menubutton > button:hover,
+.lc-root togglebutton:hover {
+    background-color: @hover;
+    border-color: @accent;
+}
+.lc-root button:active, .lc-root togglebutton:active, .lc-root button:checked,
+.lc-root togglebutton:checked, .lc-root dropdown > button:checked,
+.lc-root menubutton > button:checked {
+    background-color: @hover;
+    color: @fg;
+    border-color: @accent;
+}
+.lc-root button:focus, .lc-root togglebutton:focus, .lc-root dropdown > button:focus,
+.lc-root menubutton > button:focus {
+    outline-color: @accent;
+}
+
+/* Itens de menu/popover continuam sem caixa; só destacam no hover. */
+.lc-root .flat, .lc-root menubutton.flat > button, .lc-root button.flat {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+}
+.lc-root .flat:hover, .lc-root menubutton.flat > button:hover, .lc-root button.flat:hover {
+    background-color: @hover;
+    border-color: @accent;
+}
+
+/* Ferramentas: cada uma é um botão, com mais espaço entre elas. */
+.lc-root .tool {
+    background-color: @elev;
+    background-image: none;
+    padding: 6px 10px;
+    min-height: 24px;
+    border: 1px solid @line;
+    border-radius: 8px;
+}
+.lc-root .tool:hover {
+    border-color: @accent;
+    background-color: @hover;
+}
+
+dropdown popover contents, dropdown listview, popover.background > contents {
+    background: @bg;
+    color: @fg;
+}
+dropdown listview row:hover, dropdown listview row:selected {
+    background: @elev;
+    color: @fg;
+}
+
+/* Ações de destaque continuam com a mesma base cinza; o acento fica no texto/borda. */
+.lc-root button.accent, .lc-root button.accent:hover, .lc-root button.accent:checked,
+.lc-root button.accent.text-button, .lc-root button.accent.text-button:hover,
+.lc-root button.accent.text-button:checked {
+    background-color: @elev;
+    background-image: none;
+    color: @accent;
+    border-color: @accent;
+    font-weight: 700;
+}
+.lc-root button.accent:hover, .lc-root button.accent.text-button:hover { background-color: @hover; }
+.lc-root button.live, .lc-root button.live:hover, .lc-root button.live:checked,
+.lc-root button.live.text-button, .lc-root button.live.text-button:hover,
+.lc-root button.live.text-button:checked {
+    background-color: @elev;
+    background-image: none;
+    color: #1f8b4c;
+    border-color: #1f8b4c;
+    font-weight: 700;
+}
+.lc-root button.live:hover, .lc-root button.live.text-button:hover { background-color: @hover; }
+.lc-root button.live:checked, .lc-root button.live.text-button:checked {
+    color: #dc2626;
+    border-color: #dc2626;
+}
+.lc-root button.live.live-active,
+.lc-root button.live.live-active:hover {
+    color: #dc2626;
+    border-color: #dc2626;
+    font-weight: 700;
+}
+.lc-root button.rec-btn.rec-active,
+.lc-root button.rec-btn.rec-active:hover {
+    color: #f59e0b;
+    border-color: #f59e0b;
+    font-weight: 700;
+}
+.lc-root button.stop-btn,
+.lc-root button.stop-btn:hover {
+    color: #dc2626;
+    border-color: #dc2626;
+    font-weight: 700;
+}
+.lc-root button.stage-action, .lc-root togglebutton.stage-action {
+    padding: 3px 9px;
+}
+.lc-root .btn-content { padding: 0; }
+.ctx-menu button.ctx-disabled { color: @dim; }
+.lc-root button.monitor { border-color: #ef4444; }
+
+.pill { background: #1f8b4c; color: white; border-radius: 99px; padding: 2px 12px; }
+.stage { background: @stage; padding: 8px; }
+.lc-card { background: @alt; border: 1px solid @line; border-radius: 8px; padding: 8px; }
+.lc-card:hover, .lc-card.hovered { border-color: @accent; }
+.lc-card.selected { border-color: @accent; box-shadow: 0 0 0 2px @accent; background: @elev; }
+.drop { border: 2px dashed @line; border-radius: 8px; padding: 14px; color: @dim; }
+.drop:hover { border-color: @accent; }
+.strip { background: @alt; border: 1px solid @line; border-radius: 8px; padding: 8px; }
+.strip:hover { border-color: @accent; }
+.ctx-menu { padding: 4px; min-width: 190px; }
+.ctx-menu button { background-color: transparent; background-image: none; border-color: transparent; padding: 5px 10px; }
+.ctx-menu button:hover { background-color: @hover; border-color: @accent; }
+.ctx-menu .ctx-pos-grid { margin: 2px 4px 4px 4px; }
+.ctx-menu button.ctx-pos-btn { padding: 2px; min-width: 30px; min-height: 30px; background-color: transparent; background-image: none; border-color: transparent; }
+.ctx-menu button.ctx-pos-btn:hover { background-color: @hover; border-color: @accent; }
+.canvas-edit { min-height: 30px; font-weight: bold; border: 2px solid @accent; }
+.lc-root button.source-card {
+    background-color: @alt;
+    border-radius: 10px;
+    padding: 8px;
+}
+.lc-root button.source-card:hover { background-color: @hover; border-color: @accent; }
+.source-card-title { font-weight: 700; }
+.source-thumb { background-color: #0b0e14; border-radius: 6px; }
+
+.lcm-pop { background: @bg; }
+.lcm-menu { padding: 4px; min-width: 260px; }
+.lcm-menu button.lcm-item { background-color: transparent; background-image: none; border: 1px solid transparent; border-radius: 5px; padding: 4px 8px; min-height: 18px; }
+.lcm-menu button.lcm-item:hover { background-color: @hover; border-color: @accent; }
+.lcm-check { min-width: 14px; color: @accent; font-weight: 800; }
+.lcm-label { font-weight: 500; }
+.lcm-key { color: @dim; font-size: 0.82em; }
+
+.bar button.top-menu-btn { padding: 2px 6px; min-height: 20px; }
+.bar dropdown > button { padding: 1px 5px; min-height: 18px; font-size: 0.92em; }
+
+/* Seletor de cor de destaque na janela Configurações */
+.lc-root button.color-pick { padding: 5px 9px; }
+
+/* Abas e formulários de Live > Configurações */
+.lc-root notebook { background-color: transparent; }
+.lc-root notebook > header { background-color: transparent; border-bottom: 1px solid @line; }
+.lc-root notebook > header tab {
+    padding: 6px 12px; color: @dim; min-height: 18px;
+    border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0;
+}
+.lc-root notebook > header tab:hover { color: @fg; background-color: @hover; }
+.lc-root notebook > header tab:checked {
+    color: @accent; background-color: @elev; border-color: @line;
+    border-bottom: 2px solid @accent; font-weight: 700;
+}
+.lc-root notebook > stack { background-color: transparent; }
+.live-section { font-weight: 700; color: @accent; padding-bottom: 3px; border-bottom: 1px solid @line; }
+.live-field-label { font-weight: 600; color: @fg; }
+.live-hint { color: @dim; font-size: 0.86em; }
+.live-warn { color: #fbbf24; }
+.live-value { color: @accent; font-weight: 700; }
+.lc-root entry {
+    background-color: @elev; color: @fg; border: 1px solid @line;
+    border-radius: 6px; padding: 4px 7px; min-height: 22px;
+}
+.lc-root entry:focus { border-color: @accent; outline-color: @accent; }
+.lc-root scale trough { background-color: @line; border-radius: 99px; }
+.lc-root scale highlight { background-color: @accent; border-radius: 99px; }
+.live-subpanel { border: 1px solid @line; border-radius: 6px; padding: 8px; }
+.lc-root button.live-eye-btn { min-width: 84px; }
+.lc-root checkbutton { color: @fg; }
+.lc-root checkbutton check { background-color: @elev; border: 1px solid @line; border-radius: 4px; }
+.lc-root checkbutton check:checked { border-color: @accent; }
+
+/* Janela Configuração de Áudio (Dispositivos / MIDI / Drivers / Efeitos DSP) */
+.audio-page dropdown > button {
+    background-color: @elev; color: @fg; border: 1px solid @line;
+    border-radius: 6px; padding: 4px 8px; min-height: 22px;
+}
+.audio-page dropdown > button:hover { border-color: @accent; }
+.audio-page spinbutton {
+    background-color: @elev; color: @fg; border: 1px solid @line;
+    border-radius: 6px; min-height: 22px;
+}
+.audio-page spinbutton:focus { border-color: @accent; }
+.audio-section-title { font-weight: 700; color: @accent; padding-bottom: 2px; border-bottom: 1px solid @line; }
+.audio-note { color: @dim; font-size: 0.86em; }
+.audio-kv-key { color: @dim; font-size: 0.9em; }
+.audio-summary-value { color: @fg; font-weight: 600; }
+.audio-summary { background-color: @alt; }
+.audio-toolbar { padding: 2px 0; }
+.audio-tab-label { font-weight: 600; }
+.lc-root button.audio-small-btn { padding: 3px 9px; min-height: 20px; font-size: 0.9em; }
+.lc-root button.audio-small-btn.active { border-color: @accent; color: @accent; font-weight: 700; }
+.lc-root button.bypass-on { border-color: #f59e0b; color: #fbbf24; }
+.audio-list { border: 1px solid @line; border-radius: 6px; padding: 6px; background-color: @alt; }
+.audio-device-item { padding: 5px 6px; border: 1px solid transparent; border-radius: 5px; }
+.audio-device-item:hover { border-color: @line; background-color: @elev; }
+.audio-device-name { font-weight: 600; color: @fg; }
+.audio-pill {
+    background-color: @elev; color: @dim; border: 1px solid @line;
+    border-radius: 99px; padding: 1px 9px; font-size: 0.78em; font-weight: 700;
+}
+.audio-pill.ok { color: #34d399; border-color: #1f8b4c; }
+.audio-pill.warn { color: #fbbf24; border-color: #92400e; }
+.audio-dialog-buttons { padding-top: 6px; }
+
+/* Janela Configuração de Captura */
+.capture-page { padding: 2px 0; }
+.capture-profile-row { padding: 2px 0; }
+.capture-hw {
+    background-color: @alt; color: @fg; border: 1px solid @line;
+    border-radius: 6px; padding: 8px; font-size: 0.9em;
+}
+
+/* Aba Efeitos (DSP) */
+.audio-fx-side { min-width: 320px; }
+.fx-list { border: 1px solid @line; border-radius: 6px; padding: 6px; background-color: @alt; }
+.fx-row { padding: 3px; border: 1px solid transparent; border-radius: 5px; }
+.fx-row.selected { border-color: @accent; background-color: @elev; }
+.fx-row.bypassed .fx-select-btn { color: @dim; }
+.lc-root button.fx-select-btn { padding: 4px 8px; min-height: 20px; background-color: transparent; border-color: transparent; }
+.lc-root button.fx-select-btn:hover { background-color: @hover; }
+.fx-editor-panel { background-color: @alt; }
+.fx-editor-head { padding-bottom: 4px; border-bottom: 1px solid @line; }
+.fx-editor-title { font-weight: 700; color: @fg; font-size: 1.05em; }
+.fx-param { padding: 4px 0; }
+.fx-param-label { color: @fg; font-size: 0.9em; }
+.fx-bypass-note { color: #fbbf24; }
+.fx-meter-panel { background-color: @elev; }
+.fx-meter-label { color: @fg; font-size: 0.86em; font-weight: 600; }
+.fx-legend-peak { color: #e05a47; font-size: 0.8em; }
+.fx-legend-rms { color: #38bdf8; font-size: 0.8em; }
+.fx-legend-gr { color: #f59e0b; font-size: 0.8em; }
+
+/* Mixer: botões com ícone+texto, estados ativos e par medidor/fader */
+.strip .ch-ctrl-btn { padding: 3px 7px; min-height: 22px; }
+.strip .ch-btn-content { padding: 0; }
+.strip togglebutton.monitor-toggle:checked { border-color: @accent; color: @accent; font-weight: 700; }
+.strip togglebutton.monitor:checked { border-color: #ef4444; color: #ef4444; }
+.strip togglebutton.mute-toggle:checked { border-color: #dc2626; color: #ef4444; font-weight: 700; }
+.strip togglebutton.stereo-toggle:checked { border-color: @accent; color: @accent; font-weight: 700; }
+.strip togglebutton.fx-chip-btn { font-size: 0.9em; padding: 2px 6px; }
+.strip .mixer-ctrl-col { padding: 0; min-width: 0; }
+.strip .fx-panel { padding-top: 2px; }
+.strip .fx-panel dropdown.fx-combo { min-width: 0; }
+.strip .fx-combo-row { min-height: 18px; }
+.strip dropdown.fx-combo > button { padding: 1px 6px; min-height: 18px; font-size: 0.9em; }
+.strip button.fx-edit-btn { padding: 2px 5px; min-height: 18px; }
+.lc-root button.mixer-add-btn { padding: 2px 8px; }
+.meter-fader-pair { min-height: 86px; }
+
+/* Controlos dos painéis: ocultar / flutuar janela / fechar */
+.panel-controls { padding-left: 2px; }
+.lc-root button.panel-ctl { padding: 2px 4px; min-height: 20px; min-width: 22px; }
+
+/* Filtros por camada no painel Camadas */
+.lc-root .layer-fx-section { padding: 2px 0 0 0; }
+.lc-root .layer-fx-head { padding: 0; }
+.lc-root button.layer-fx-arrow { padding: 0 3px; min-height: 18px; min-width: 18px; }
+.layer-fx-icon { color: @accent; }
+.layer-fx-title { font-weight: 700; font-size: 0.92em; color: @fg; }
+.layer-fx-count { font-size: 0.82em; }
+.lc-root dropdown.layer-fx-combo > button { padding: 1px 6px; min-height: 18px; font-size: 0.88em; }
+.layer-fx-list { padding: 2px 0 0 22px; }
+.lc-root button.layer-fx-item { padding: 2px 6px; min-height: 18px; border: 1px solid @line; border-radius: 5px; background-color: @elev; }
+.lc-root button.layer-fx-item:hover { border-color: @accent; background-color: @hover; }
+.layer-fx-item-label { font-size: 0.88em; font-weight: 600; color: @fg; }
+
+/* Janela única de Efeitos de Vídeo (Filtros) */
+.fx-window-root { background-color: @bg; }
+.fx-win-header { padding-bottom: 8px; border-bottom: 1px solid @line; }
+.fx-win-icon { color: @accent; }
+.fx-win-title { font-weight: 800; font-size: 1.15em; color: @fg; }
+.fx-win-sub { font-size: 0.85em; color: @dim; }
+.fx-layer-badge {
+    background-color: @elev; border: 1px solid @line; border-radius: 8px;
+    padding: 5px 10px; min-width: 190px;
+}
+.fx-layer-badge-cap { font-size: 0.7em; font-weight: 700; letter-spacing: 0.06em; }
+.fx-layer-badge-name { font-weight: 700; color: @accent; font-size: 0.98em; }
+.fx-layer-badge-meta { font-size: 0.76em; }
+.lc-root notebook.fx-notebook { background-color: transparent; }
+.lc-root notebook.fx-notebook > header { background-color: transparent; border-bottom: 1px solid @line; padding: 2px 0; }
+.lc-root notebook.fx-notebook > header tab {
+    padding: 5px 10px; border-radius: 6px 6px 0 0; color: @dim; margin: 0 1px;
+}
+.lc-root notebook.fx-notebook > header tab:hover { color: @fg; background-color: @hover; }
+.lc-root notebook.fx-notebook > header tab:checked {
+    color: @accent; background-color: @elev; font-weight: 700;
+    box-shadow: inset 0 -2px 0 @accent;
+}
+.fx-tab-label { padding: 0; }
+.fx-tab-label-text { font-weight: 600; }
+.fx-tab-page { background-color: transparent; }
+.fx-tab-desc { color: @dim; font-size: 0.9em; }
+.fx-tab-head { padding-bottom: 6px; border-bottom: 1px solid @line; }
+.fx-tab-icon { color: @accent; }
+.fx-tab-title { font-weight: 800; font-size: 1.05em; color: @fg; }
+.fx-power-content { padding: 0; }
+.lc-root togglebutton.fx-power-toggle { padding: 3px 10px; min-height: 22px; font-weight: 700; }
+.lc-root togglebutton.fx-power-toggle.fx-enabled,
+.lc-root togglebutton.fx-power-toggle.fx-enabled:checked {
+    border-color: #1f8b4c; color: #34d399; background-color: @elev;
+}
+.lc-root togglebutton.fx-power-toggle.bypass-on,
+.lc-root togglebutton.fx-power-toggle.bypass-on:checked {
+    border-color: #92400e; color: #fbbf24; background-color: @elev;
+}
+.fx-power-label { font-weight: 700; font-size: 0.9em; }
+.lc-root button.fx-action-btn { padding: 3px 9px; min-height: 22px; font-size: 0.9em; }
+.fx-btn-row { padding: 0; }
+.fx-btn-label { font-weight: 600; font-size: 0.9em; }
+.fx-ab-row { padding: 2px 0; }
+.fx-ab-caption { font-size: 0.86em; }
+.fx-param-panel {
+    background-color: @alt; border: 1px solid @line; border-radius: 8px;
+    padding: 8px 10px;
+}
+.fx-param { padding: 6px 2px; border-bottom: 1px solid @line; }
+.fx-param:last-child { border-bottom: none; }
+.fx-param-top { padding: 0; }
+.fx-param-label { font-weight: 600; color: @fg; font-size: 0.93em; }
+.fx-param-default { color: @dim; font-size: 0.78em; }
+.lc-root spinbutton.fx-spin {
+    min-width: 78px; padding: 2px 6px; min-height: 22px;
+    background-color: @elev; color: @fg; border: 1px solid @line; border-radius: 6px;
+}
+.lc-root spinbutton.fx-spin:focus { border-color: @accent; }
+.lc-root scale.fx-scale { padding: 2px 0; }
+.lc-root dropdown.fx-choice > button { padding: 4px 8px; min-height: 22px; }
+.fx-color-hex { font-family: monospace; color: @dim; font-size: 0.82em; }
+.fx-file-row { padding: 0; }
+.fx-file-label { color: @dim; font-size: 0.85em; }
+.fx-status { color: @dim; font-size: 0.86em; }
+.fx-win-footer { padding-top: 6px; border-top: 1px solid @line; }
+.lc-root button.fx-close-btn { padding: 4px 14px; }
+
+/* Filtros inseridos na camada: linha clicável + botão de remover separado */
+.layer-fx-row { padding: 0; }
+.lc-root button.layer-fx-remove { padding: 1px 4px; min-height: 18px; min-width: 20px; }
+
+/* Barras de rolagem do palco (zoom): usam a cor de destaque do tema do usuário */
+.lc-root scrollbar.stage-hscroll,
+.lc-root scrollbar.stage-vscroll {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    min-width: 12px;
+    min-height: 12px;
+}
+.lc-root scrollbar.stage-hscroll trough,
+.lc-root scrollbar.stage-vscroll trough {
+    background-color: alpha(@elev, 0.88);
+    border: 1px solid @line;
+    border-radius: 99px;
+    min-width: 10px;
+    min-height: 10px;
+    margin: 1px;
+}
+.lc-root scrollbar.stage-hscroll slider,
+.lc-root scrollbar.stage-vscroll slider {
+    background-color: @accent;
+    background-image: none;
+    border: none;
+    border-radius: 99px;
+    min-width: 12px;
+    min-height: 12px;
+}
+.lc-root scrollbar.stage-hscroll slider:hover,
+.lc-root scrollbar.stage-vscroll slider:hover,
+.lc-root scrollbar.stage-hscroll slider:active,
+.lc-root scrollbar.stage-vscroll slider:active {
+    background-color: shade(@accent, 1.25);
+}
+
+/* Janela Nova Sessão — cartões de template Horizontal/Vertical */
+.tpl-card { padding: 12px; border: 1.5px solid @line; border-radius: 10px; background: @alt; }
+.tpl-card:hover { border-color: @accent; }
+.tpl-card.selected, .tpl-card:checked { border-color: @accent; background: @elev; box-shadow: 0 0 0 2px alpha(@accent, 0.35); }
+.tpl-title { font-size: 16px; font-weight: 700; }
+.tpl-hint { font-size: 12px; color: @dim; }
+.session-section-title { font-size: 14px; font-weight: 700; margin-top: 4px; }
